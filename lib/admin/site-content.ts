@@ -64,10 +64,26 @@ export function getBundledWebContent(): WebContent {
   };
 }
 
+/** Portfolio slugs that map to a category demo page (used when no project URL is set). */
+const DEMO_LIVE_PREVIEWS: Record<string, string> = {
+  "skyline-properties-website": "/demo/properti",
+  "wanderly-travel": "/demo/travel",
+  "medilife-clinic": "/demo/klinik",
+  "lumiere-interior": "/demo/interior",
+  "the-ocean-resort": "/demo/hotel-villa",
+  "aurelia-hotel": "/demo/hotel-villa",
+  "velox": "/demo/dealer",
+};
+
 /** Stored CMS copies can predate a data field; fall back to the bundled default. */
 function withPortfolioDefaults(project: PortfolioProject): PortfolioProject {
   const bundled = portfolioProjects.find((candidate) => candidate.id === project.id);
-  return bundled ? { ...project, features: project.features ?? bundled.features } : project;
+  const mappedPreview = DEMO_LIVE_PREVIEWS[project.slug] ?? null;
+  return {
+    ...project,
+    features: project.features ?? bundled?.features,
+    projectUrl: project.projectUrl ?? mappedPreview,
+  };
 }
 
 /** Stored services predate the phase/excludes fields; fill them from the bundled defaults. */
