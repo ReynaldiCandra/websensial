@@ -7,7 +7,7 @@ import { motion, useReducedMotion, useScroll, useSpring } from "motion/react";
 import Reveal from "@/components/motion/Reveal";
 import { getWhatsAppUrl, siteConfig } from "@/lib/data/site";
 import type { DemoSiteData } from "@/lib/data/demos";
-import { DemoBanner } from "./ui";
+import { ArtPanel, DemoBanner, DemoFooter } from "./ui";
 import "./demo.css";
 
 type ArrowProps = { className?: string };
@@ -34,21 +34,6 @@ function WhatsAppIcon({ className = "h-4 w-4" }: ArrowProps) {
     <svg viewBox="0 0 24 24" className={className} fill="currentColor" aria-hidden="true">
       <path d="M12.04 2a9.9 9.9 0 0 0-8.4 15.13L2 22l5.02-1.6A9.9 9.9 0 1 0 12.04 2Zm0 18.03c-1.5 0-2.97-.4-4.25-1.16l-.3-.18-2.98.95.96-2.9-.2-.31a8.03 8.03 0 1 1 6.77 3.6Zm4.4-5.99c-.24-.12-1.42-.7-1.64-.78-.22-.08-.38-.12-.54.12-.16.24-.62.78-.76.94-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.43-1.34-1.67-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.2-.47-.4-.4-.54-.41h-.46c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2 0 1.18.86 2.32.98 2.48.12.16 1.7 2.6 4.12 3.64.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.42-.58 1.62-1.14.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.46-.28Z" />
     </svg>
-  );
-}
-
-function ArtPanel({ art, label, className = "" }: { art: string; label: string; className?: string }) {
-  return (
-    <div role="img" aria-label={label} className={`relative overflow-hidden ${className}`} style={{ background: art }}>
-      <div aria-hidden="true" className="demo-grid-lines absolute inset-0" />
-      <svg aria-hidden="true" viewBox="0 0 400 400" className="absolute -right-16 -bottom-20 h-[115%] w-auto opacity-25" fill="none" stroke="currentColor" strokeWidth="1">
-        <circle cx="260" cy="280" r="70" />
-        <circle cx="260" cy="280" r="130" />
-        <circle cx="260" cy="280" r="190" />
-        <circle cx="260" cy="280" r="250" />
-        <path d="M0 280h400M260 0v400" />
-      </svg>
-    </div>
   );
 }
 
@@ -111,8 +96,14 @@ export default function DemoSite({ data }: { data: DemoSiteData }) {
       <header className="sticky top-0 z-50 px-4 pt-4 sm:px-6">
         <div className="demo-glass mx-auto flex w-full max-w-6xl items-center justify-between gap-3 rounded-full px-4 py-2.5 sm:px-5">
           <a href="#top" className="flex items-center gap-2.5">
-            <span className="grid h-8 w-8 place-items-center rounded-full text-[var(--d-on-accent)]" style={{ background: `linear-gradient(135deg, ${theme.accent}, ${theme.accent2})` }}>
-              <SparkIcon className="h-2.5 w-2.5" />
+            <span className="relative h-8 w-8 overflow-hidden rounded-full ring-2 ring-[var(--d-bg)]/40" style={{ background: `linear-gradient(135deg, ${theme.accent}, ${theme.accent2})` }}>
+              {data.brandImage ? (
+                <Image src={data.brandImage} alt="" fill sizes="32px" className="object-cover" />
+              ) : (
+                <span className="grid h-full w-full place-items-center text-[var(--d-on-accent)]">
+                  <SparkIcon className="h-2.5 w-2.5" />
+                </span>
+              )}
             </span>
             <span className="leading-none">
               <span className="block text-sm font-extrabold tracking-tight">{data.brand}</span>
@@ -312,10 +303,19 @@ export default function DemoSite({ data }: { data: DemoSiteData }) {
           <div className="grid gap-4 sm:grid-cols-3">
             {values.items.map((item, index) => (
               <Reveal key={item.kicker} delay={index * 0.08}>
-                <article onMouseMove={spotlight} className="demo-card flex h-full flex-col rounded-[1.6rem] p-6">
-                  <span className="demo-serif text-3xl" style={{ color: theme.accent }}>{item.kicker}</span>
-                  <h3 className="mt-6 text-base font-bold tracking-tight">{item.title}</h3>
-                  <p className="mt-2 text-xs leading-relaxed text-[var(--d-muted)] sm:text-sm">{item.text}</p>
+                <article onMouseMove={spotlight} className="demo-card flex h-full flex-col overflow-hidden rounded-[1.6rem]">
+                  <ArtPanel
+                    art={hero.visual.art}
+                    image={item.image}
+                    label={item.alt ?? item.title}
+                    className="aspect-[4/3]"
+                    sizes="(max-width: 640px) 92vw, 30vw"
+                  />
+                  <div className="flex flex-1 flex-col p-5 sm:p-6">
+                    <span className="demo-serif text-3xl" style={{ color: theme.accent }}>{item.kicker}</span>
+                    <h3 className="mt-3 text-base font-bold tracking-tight">{item.title}</h3>
+                    <p className="mt-2 text-xs leading-relaxed text-[var(--d-muted)] sm:text-sm">{item.text}</p>
+                  </div>
                 </article>
               </Reveal>
             ))}
@@ -547,7 +547,7 @@ export default function DemoSite({ data }: { data: DemoSiteData }) {
               <div aria-hidden="true" className="absolute -right-10 -top-10 h-48 w-48 rounded-full border border-black/10" />
               <div aria-hidden="true" className="absolute -bottom-28 -left-16 h-72 w-72 rounded-full bg-white/15 blur-3xl" />
 
-              <div className="relative grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
+              <div className="relative grid gap-8 lg:grid-cols-[1.05fr_0.7fr_0.8fr] lg:items-center">
                 <div>
                   <p className="flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.2em] opacity-80">
                     <span className="h-px w-8 bg-current" aria-hidden="true" />
@@ -555,6 +555,16 @@ export default function DemoSite({ data }: { data: DemoSiteData }) {
                   </p>
                   <h2 className="mt-4 text-4xl font-bold leading-[1.0] tracking-[-0.045em] sm:text-5xl lg:text-6xl">{contact.title}</h2>
                   <p className="mt-4 max-w-md text-sm leading-relaxed opacity-85 sm:text-base">{contact.text}</p>
+                </div>
+
+                <div className="relative overflow-hidden rounded-[1.6rem] border border-black/10 shadow-xl">
+                  <ArtPanel
+                    art={hero.visual.art}
+                    image={contact.image}
+                    label={contact.alt ?? `${data.brand} — ${data.category}`}
+                    className="aspect-[4/3]"
+                    sizes="(max-width: 1024px) 92vw, 30vw"
+                  />
                 </div>
 
                 <div className="flex flex-col items-start gap-3 lg:items-end">
@@ -601,18 +611,7 @@ export default function DemoSite({ data }: { data: DemoSiteData }) {
       </section>
 
       {/* ── Footer ──────────────────────────────────────────────────────── */}
-      <footer className="border-t border-[var(--d-line)]">
-        <div className="mx-auto flex w-full max-w-6xl flex-col gap-4 px-5 py-8 text-xs text-[var(--d-muted)] sm:flex-row sm:items-center sm:justify-between sm:px-8">
-          <div className="flex items-center gap-2.5">
-            <span className="grid h-7 w-7 place-items-center rounded-full text-[var(--d-on-accent)]" style={{ background: `linear-gradient(135deg, ${theme.accent}, ${theme.accent2})` }}>
-              <SparkIcon className="h-2.5 w-2.5" />
-            </span>
-            <span className="font-bold text-[var(--d-ink)]">{data.brand}</span>
-            <span className="hidden sm:inline">· Demo konsep oleh WEBSENSIAL</span>
-          </div>
-          <p>Bukan bisnis nyata. Konten contoh untuk ilustrasi desain.</p>
-        </div>
-      </footer>
+      <DemoFooter data={data} />
 
       {/* ── Floating WhatsApp (mobile) ──────────────────────────────────── */}
       {whatsAppUrl ? (

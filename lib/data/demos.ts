@@ -46,6 +46,7 @@ export type DemoSiteData = {
   category: string;
   brand: string;
   brandSub: string;
+  brandImage?: string;
   theme: DemoTheme;
   hero: {
     badge: string;
@@ -59,10 +60,11 @@ export type DemoSiteData = {
     chips: { label: string; value: string }[];
   };
   marquee: string[];
-  values: { eyebrow: string; title: string; text: string; items: { kicker: string; title: string; text: string }[] };
+  values: { eyebrow: string; title: string; text: string; items: { kicker: string; title: string; text: string; image?: string; alt?: string }[] };
   services: { eyebrow: string; title: string; text: string; items: DemoService[] };
   slides: { eyebrow: string; title: string; text: string; items: DemoSlide[] };
   banner: { image?: string; art: string; eyebrow: string; title: string; text: string };
+  footer?: { image?: string; alt?: string };
   faq: { eyebrow: string; title: string; items: { q: string; a: string }[] };
   contact: {
     eyebrow: string;
@@ -70,6 +72,8 @@ export type DemoSiteData = {
     text: string;
     hours: { label: string; value: string }[];
     address: string;
+    image?: string;
+    alt?: string;
     note: string;
   };
 };
@@ -105,6 +109,8 @@ export const demoSites: DemoSiteData[] = [
     category: "Barbershop",
     brand: "KAPAK & CO.",
     brandSub: "Barbershop",
+    brandImage: "/demo/barbershop-brand.jpg",
+    footer: { image: "/demo/barbershop-footer.jpg", alt: "Kursi barber dan cermin besar dengan pencahayaan hangat" },
     theme: {
       bg: "#0b0a09",
       ink: "#f7f2ea",
@@ -139,9 +145,9 @@ export const demoSites: DemoSiteData[] = [
       title: "Bukan sekadar potong rambut.",
       text: "Setiap kursi dirancang supaya Anda keluar dengan gaya yang pas dan pengalaman yang nyaman.",
       items: [
-        { kicker: "01", title: "Barber berpengalaman", text: "Konsultasi gaya dulu, baru potong. Hasil sesuai bentuk wajah dan gaya Anda." },
-        { kicker: "02", title: "Alat selalu bersih", text: "Sterilisasi alat dan handuk bersih setiap pelanggan — standar kebersihan dijaga." },
-        { kicker: "03", title: "Reservasi tanpa ribet", text: "Pilih jam, kirim pesan lewat WhatsApp, lalu datang tanpa antre." },
+        { kicker: "01", title: "Barber berpengalaman", text: "Konsultasi gaya dulu, baru potong. Hasil sesuai bentuk wajah dan gaya Anda.", image: "/demo/barbershop-v1.jpg", alt: "Barber memotong rambut dengan gunting dan sisir" },
+        { kicker: "02", title: "Alat selalu bersih", text: "Sterilisasi alat dan handuk bersih setiap pelanggan — standar kebersihan dijaga.", image: "/demo/barbershop-v2.jpg", alt: "Peralatan barbershop: clipper, gunting, dan pisau cukur" },
+        { kicker: "03", title: "Reservasi tanpa ribet", text: "Pilih jam, kirim pesan lewat WhatsApp, lalu datang tanpa antre.", image: "/demo/barbershop-v3.jpg", alt: "Barber menggunakan clipper untuk potongan presisi" },
       ],
     },
     services: {
@@ -164,7 +170,7 @@ export const demoSites: DemoSiteData[] = [
       items: [
         { title: "Ruang utama", caption: "Kursi kulit, cermin besar, dan cahaya hangat.", image: "/demo/barbershop-hero.jpg", art: barberArt },
         { title: "Detail potongan", caption: "Hasil rapi dari tiap sudut.", image: "/demo/barbershop-detail.jpg", art: barberArt },
-        { title: "Ruang tunggu", caption: "Tempat santai sambil menunggu giliran.", art: barberArt },
+        { title: "Ruang tunggu", caption: "Tempat santai sambil menunggu giliran.", image: "/demo/barbershop-g3.jpg", art: barberArt },
       ],
     },
     banner: {
@@ -193,6 +199,8 @@ export const demoSites: DemoSiteData[] = [
         { label: "Sabtu – Minggu", value: "09.00 – 21.00" },
       ],
       address: "Jl. Contoh No. 12, Kota Anda",
+      image: "/demo/barbershop-contact.jpg",
+      alt: "Interior barbershop klasik dengan kursi hijau dan lantai kotak-kotak",
       note: "Contoh alamat dan jam buka — ganti dengan data bisnis Anda.",
     },
   },
@@ -202,6 +210,8 @@ export const demoSites: DemoSiteData[] = [
     category: "Klinik Gigi",
     brand: "SENYUM CERAH",
     brandSub: "Dental Clinic",
+    brandImage: "/demo/klinik-brand.jpg",
+    footer: { image: "/demo/klinik-footer.jpg", alt: "Peralatan kaca pembesar dokter gigi di ruang praktik modern" },
     theme: {
       bg: "#f5fbf9",
       ink: "#0f2a26",
@@ -232,9 +242,9 @@ export const demoSites: DemoSiteData[] = [
       title: "Perawatan yang bikin tenang.",
       text: "Kami paham banyak orang takut ke dokter gigi. Karena itu setiap kunjungan dibuat nyaman.",
       items: [
-        { kicker: "01", title: "Dokter berpengalaman", text: "Penjelasan jelas sebelum tindakan, tanpa dipaksa prosedur yang tidak perlu." },
-        { kicker: "02", title: "Alat steril", text: "Setiap alat disterilkan sesuai prosedur dan dipakai sekali untuk satu pasien." },
-        { kicker: "03", title: "Jadwal fleksibel", text: "Atur jam konsultasi lewat WhatsApp, termasuk untuk kontrol rutin." },
+        { kicker: "01", title: "Dokter berpengalaman", text: "Penjelasan jelas sebelum tindakan, tanpa dipaksa prosedur yang tidak perlu.", image: "/demo/klinik-v1.jpg", alt: "Dokter gigi memeriksa pasien di ruang praktik modern" },
+        { kicker: "02", title: "Alat steril", text: "Setiap alat disterilkan sesuai prosedur dan dipakai sekali untuk satu pasien.", image: "/demo/klinik-v2.jpg", alt: "Alat gigi yang steril di tangan dokter" },
+        { kicker: "03", title: "Jadwal fleksibel", text: "Atur jam konsultasi lewat WhatsApp, termasuk untuk kontrol rutin.", image: "/demo/klinik-v3.jpg", alt: "Dokter gigi menjelaskan rencana perawatan di area resepsionis" },
       ],
     },
     services: {
@@ -257,7 +267,7 @@ export const demoSites: DemoSiteData[] = [
       items: [
         { title: "Ruang perawatan", caption: "Peralatan modern dan pencahayaan lembut.", image: "/demo/klinik-hero.jpg", art: klinikArt },
         { title: "Area tunggu", caption: "Nyaman untuk anak dan keluarga.", image: "/demo/klinik-banner.jpg", art: klinikArt },
-        { title: "Ruang rontgen", caption: "Pemeriksaan cepat tanpa ribet.", art: klinikArt },
+        { title: "Ruang rontgen", caption: "Pemeriksaan cepat tanpa ribet.", image: "/demo/klinik-g3.jpg", art: klinikArt },
       ],
     },
     banner: {
@@ -286,6 +296,8 @@ export const demoSites: DemoSiteData[] = [
         { label: "Sabtu", value: "09.00 – 15.00" },
       ],
       address: "Jl. Contoh No. 8, Kota Anda",
+      image: "/demo/klinik-contact.jpg",
+      alt: "Ruang praktik gigi yang terang dan bersih",
       note: "Contoh alamat dan jam praktik — ganti dengan data klinik Anda.",
     },
   },
@@ -295,6 +307,8 @@ export const demoSites: DemoSiteData[] = [
     category: "Kafe",
     brand: "RUANG SEDUH",
     brandSub: "Coffee & Eatery",
+    brandImage: "/demo/kafe-brand.jpg",
+    footer: { image: "/demo/kafe-footer.jpg", alt: "Fasad kafe di bangunan klasik dengan papan nama" },
     theme: {
       bg: "#120d0a",
       ink: "#fbf3ea",
@@ -325,9 +339,9 @@ export const demoSites: DemoSiteData[] = [
       title: "Bukan cuma kopi enak.",
       text: "Semua detail dibuat supaya betah — dari bangku, pencahayaan, sampai playlist.",
       items: [
-        { kicker: "01", title: "Biji kopi pilihan", text: "Biji lokal yang di-roast segar dan digiling sesuai pesanan." },
-        { kicker: "02", title: "Menu ramah kantong", text: "Kopi, makanan, dan camilan dengan porsi jujur." },
-        { kicker: "03", title: "Ruang nyaman", text: "WiFi cepat, banyak colokan, dan area untuk berdiskusi." },
+        { kicker: "01", title: "Biji kopi pilihan", text: "Biji lokal yang di-roast segar dan digiling sesuai pesanan.", image: "/demo/kafe-v1.jpg", alt: "Biji kopi panggang yang aromatik" },
+        { kicker: "02", title: "Menu ramah kantong", text: "Kopi, makanan, dan camilan dengan porsi jujur.", image: "/demo/kafe-v2.jpg", alt: "Eggs benedict dan roti pisang untuk brunch" },
+        { kicker: "03", title: "Ruang nyaman", text: "WiFi cepat, banyak colokan, dan area untuk berdiskusi.", image: "/demo/kafe-v3.jpg", alt: "Interior kafe kayu dengan pencahayaan hangat" },
       ],
     },
     services: {
@@ -350,7 +364,7 @@ export const demoSites: DemoSiteData[] = [
       items: [
         { title: "Ruang utama", caption: "Meja kayu dan cahaya sore.", image: "/demo/kafe-hero.jpg", art: kafeArt },
         { title: "Bar kopi", caption: "Lihat barista menyeduh langsung.", image: "/demo/kafe-banner.jpg", art: kafeArt },
-        { title: "Sudut kerja", caption: "WiFi cepat dan banyak colokan.", art: kafeArt },
+        { title: "Sudut kerja", caption: "WiFi cepat dan banyak colokan.", image: "/demo/kafe-g3.jpg", art: kafeArt },
       ],
     },
     banner: {
@@ -379,6 +393,8 @@ export const demoSites: DemoSiteData[] = [
         { label: "Dapur", value: "Sampai 21.00" },
       ],
       address: "Jl. Contoh No. 3, Kota Anda",
+      image: "/demo/kafe-contact.jpg",
+      alt: "Barista menyeduh kopi dengan mesin espresso",
       note: "Contoh alamat dan jam buka — ganti dengan data kafe Anda.",
     },
   },
@@ -388,6 +404,8 @@ export const demoSites: DemoSiteData[] = [
     category: "Properti",
     brand: "GRIYA LESTARI",
     brandSub: "Property Agent",
+    brandImage: "/demo/properti-brand.jpg",
+    footer: { image: "/demo/properti-footer.jpg", alt: "Rumah modern bata dengan lampu menyala saat senja" },
     theme: {
       bg: "#f7f5ef",
       ink: "#14201a",
@@ -418,9 +436,9 @@ export const demoSites: DemoSiteData[] = [
       title: "Jual beli properti tanpa bingung.",
       text: "Informasi lengkap dan pendampingan jelas, dari tanya-tanya sampai serah terima.",
       items: [
-        { kicker: "01", title: "Listing lengkap", text: "Foto, denah, spesifikasi, dan harga jelas dalam satu halaman." },
-        { kicker: "02", title: "Dampingan KPR", text: "Bantu hitung cicilan dan siapkan dokumen pembiayaan." },
-        { kicker: "03", title: "Survei terjadwal", text: "Atur kunjungan lokasi lewat WhatsApp tanpa ribet." },
+        { kicker: "01", title: "Listing lengkap", text: "Foto, denah, spesifikasi, dan harga jelas dalam satu halaman.", image: "/demo/properti-v1.jpg", alt: "Rumah dengan atap miring dan taman hijau" },
+        { kicker: "02", title: "Dampingan KPR", text: "Bantu hitung cicilan dan siapkan dokumen pembiayaan.", image: "/demo/properti-v2.jpg", alt: "Ruang keluarga modern minimalis dengan dapur terbuka" },
+        { kicker: "03", title: "Survei terjadwal", text: "Atur kunjungan lokasi lewat WhatsApp tanpa ribet.", image: "/demo/properti-v3.jpg", alt: "Dapur kontemporer dengan meja makan bulat" },
       ],
     },
     services: {
@@ -443,7 +461,7 @@ export const demoSites: DemoSiteData[] = [
       items: [
         { title: "Tampak depan", caption: "Fasad modern dan carport luas.", image: "/demo/properti-hero.jpg", art: propertiArt },
         { title: "Ruang keluarga", caption: "Area terbuka dengan cahaya alami.", image: "/demo/properti-banner.jpg", art: propertiArt },
-        { title: "Dapur & area servis", caption: "Tata ruang rapi dan fungsional.", art: propertiArt },
+        { title: "Dapur & area servis", caption: "Tata ruang rapi dan fungsional.", image: "/demo/properti-v3.jpg", art: propertiArt },
       ],
     },
     banner: {
@@ -472,6 +490,8 @@ export const demoSites: DemoSiteData[] = [
         { label: "Minggu", value: "10.00 – 15.00" },
       ],
       address: "Jl. Contoh No. 21, Kota Anda",
+      image: "/demo/properti-contact.jpg",
+      alt: "Calon pembeli berdiskusi dengan agen saat melihat rumah",
       note: "Contoh alamat dan jam buka — ganti dengan data bisnis Anda.",
     },
   },
@@ -481,6 +501,8 @@ export const demoSites: DemoSiteData[] = [
     category: "Travel",
     brand: "NUSA JELAJAH",
     brandSub: "Travel & Tour",
+    brandImage: "/demo/travel-brand.jpg",
+    footer: { image: "/demo/travel-footer.jpg", alt: "Pemandangan udara pulau tropis dengan air biru jernih" },
     theme: {
       bg: "#f4faff",
       ink: "#0c2233",
@@ -511,9 +533,9 @@ export const demoSites: DemoSiteData[] = [
       title: "Jalan-jalan tanpa mikirin detail.",
       text: "Anda cukup pilih tujuan. Sisanya kami siapkan dengan rapi.",
       items: [
-        { kicker: "01", title: "Itinerary jelas", text: "Jadwal harian, transport, dan penginapan tertulis rapi." },
-        { kicker: "02", title: "Harga transparan", text: "Rincian biaya disampaikan dari awal, tanpa biaya kejutan." },
-        { kicker: "03", title: "Dampingi 24 jam", text: "Tim bisa dihubungi selama perjalanan berlangsung." },
+        { kicker: "01", title: "Itinerary jelas", text: "Jadwal harian, transport, dan penginapan tertulis rapi.", image: "/demo/travel-v1.jpg", alt: "Awan dari jendela pesawat saat penerbangan" },
+        { kicker: "02", title: "Harga transparan", text: "Rincian biaya disampaikan dari awal, tanpa biaya kejutan.", image: "/demo/travel-v2.jpg", alt: "Peta dunia, cangkir, dan topi di atas meja perjalanan" },
+        { kicker: "03", title: "Dampingi 24 jam", text: "Tim bisa dihubungi selama perjalanan berlangsung.", image: "/demo/travel-v3.jpg", alt: "Wisatawan berjalan di pantai berpasir dengan gunung di latar" },
       ],
     },
     services: {
@@ -536,7 +558,7 @@ export const demoSites: DemoSiteData[] = [
       items: [
         { title: "Pantai selatan", caption: "Ombak tenang dan pasir putih.", image: "/demo/travel-hero.jpg", art: travelArt },
         { title: "Pulau & snorkeling", caption: "Air jernih dengan terumbu karang.", image: "/demo/travel-banner.jpg", art: travelArt },
-        { title: "Sunrise bukit", caption: "Bangun pagi, dapat pemandangan terbaik.", art: travelArt },
+        { title: "Sunrise bukit", caption: "Bangun pagi, dapat pemandangan terbaik.", image: "/demo/travel-g3.jpg", art: travelArt },
       ],
     },
     banner: {
@@ -565,6 +587,8 @@ export const demoSites: DemoSiteData[] = [
         { label: "Minggu", value: "10.00 – 15.00" },
       ],
       address: "Jl. Contoh No. 5, Kota Anda",
+      image: "/demo/travel-contact.jpg",
+      alt: "Pantai tropis dengan pohon palem dan pasir putih",
       note: "Contoh alamat dan jam buka — ganti dengan data bisnis Anda.",
     },
   },
@@ -574,6 +598,8 @@ export const demoSites: DemoSiteData[] = [
     category: "Interior",
     brand: "ATELIER RUANG",
     brandSub: "Interior Design",
+    brandImage: "/demo/interior-brand.jpg",
+    footer: { image: "/demo/interior-footer.jpg", alt: "Ruang bergaya klasik dengan perabot kayu yang hangat" },
     theme: {
       bg: "#f4f1ec",
       ink: "#1c1917",
@@ -604,9 +630,9 @@ export const demoSites: DemoSiteData[] = [
       title: "Bukan cuma bagus di foto.",
       text: "Desain dibuat nyaman dipakai sehari-hari, bukan hanya untuk dipajang.",
       items: [
-        { kicker: "01", title: "Konsep sesuai gaya", text: "Palet warna, material, dan pencahayaan dipilih sesuai selera." },
-        { kicker: "02", title: "Rencana detail", text: "Gambar kerja dan daftar material jelas sebelum pengerjaan." },
-        { kicker: "03", title: "Pengawasan rapi", text: "Progres dilaporkan berkala sampai pemasangan selesai." },
+        { kicker: "01", title: "Konsep sesuai gaya", text: "Palet warna, material, dan pencahayaan dipilih sesuai selera.", image: "/demo/interior-v1.jpg", alt: "Ruang tamu minimalis dengan sofa putih dan tirai lebar" },
+        { kicker: "02", title: "Rencana detail", text: "Gambar kerja dan daftar material jelas sebelum pengerjaan.", image: "/demo/interior-v2.jpg", alt: "Sampel kayu untuk material interior" },
+        { kicker: "03", title: "Pengawasan rapi", text: "Progres dilaporkan berkala sampai pemasangan selesai.", image: "/demo/interior-v3.jpg", alt: "Lemari walk-in modern dengan rak kayu" },
       ],
     },
     services: {
@@ -629,7 +655,7 @@ export const demoSites: DemoSiteData[] = [
       items: [
         { title: "Ruang keluarga", caption: "Warna netral dengan aksen kayu.", image: "/demo/interior-hero.jpg", art: interiorArt },
         { title: "Area makan", caption: "Cahaya hangat untuk kumpul keluarga.", image: "/demo/interior-banner.jpg", art: interiorArt },
-        { title: "Kamar utama", caption: "Tenang dan lega untuk istirahat.", art: interiorArt },
+        { title: "Kamar utama", caption: "Tenang dan lega untuk istirahat.", image: "/demo/interior-g3.jpg", art: interiorArt },
       ],
     },
     banner: {
@@ -658,6 +684,8 @@ export const demoSites: DemoSiteData[] = [
         { label: "Minggu", value: "10.00 – 14.00" },
       ],
       address: "Jl. Contoh No. 10, Kota Anda",
+      image: "/demo/interior-contact.jpg",
+      alt: "Desainer menggambar rancangan interior di lantai kayu",
       note: "Contoh alamat dan jam buka — ganti dengan data bisnis Anda.",
     },
   },
@@ -667,6 +695,8 @@ export const demoSites: DemoSiteData[] = [
     category: "Dealer",
     brand: "AUTO PRIMA",
     brandSub: "Dealer Mobil",
+    brandImage: "/demo/dealer-brand.jpg",
+    footer: { image: "/demo/dealer-footer.jpg", alt: "Mobil sport merah di jalan kota pada malam hari" },
     theme: {
       bg: "#0a0a0b",
       ink: "#f5f5f5",
@@ -697,9 +727,9 @@ export const demoSites: DemoSiteData[] = [
       title: "Beli mobil tanpa was-was.",
       text: "Informasi unit jelas dan proses kredit dibantu sampai selesai.",
       items: [
-        { kicker: "01", title: "Unit lengkap", text: "Stok, warna, dan tipe ditampilkan jelas di halaman." },
-        { kicker: "02", title: "Simulasi kredit", text: "Hitung DP dan cicilan sebelum datang ke showroom." },
-        { kicker: "03", title: "Tukar tambah", text: "Nilai mobil lama dihitung transparan." },
+        { kicker: "01", title: "Unit lengkap", text: "Stok, warna, dan tipe ditampilkan jelas di halaman.", image: "/demo/dealer-v1.jpg", alt: "Mobil mewah dipajang di dealer modern" },
+        { kicker: "02", title: "Simulasi kredit", text: "Hitung DP dan cicilan sebelum datang ke showroom.", image: "/demo/dealer-v2.jpg", alt: "Interior mobil mewah dengan setir dan dasbor" },
+        { kicker: "03", title: "Tukar tambah", text: "Nilai mobil lama dihitung transparan.", image: "/demo/dealer-v3.jpg", alt: "Penyerahan kunci mobil dari dealer" },
       ],
     },
     services: {
@@ -722,7 +752,7 @@ export const demoSites: DemoSiteData[] = [
       items: [
         { title: "Tampak depan", caption: "Desain gagah dengan lampu LED.", image: "/demo/dealer-hero.jpg", art: dealerArt },
         { title: "Interior", caption: "Kabin modern dan fitur lengkap.", image: "/demo/dealer-banner.jpg", art: dealerArt },
-        { title: "Area showroom", caption: "Lihat unit langsung tanpa terburu-buru.", art: dealerArt },
+        { title: "Area showroom", caption: "Lihat unit langsung tanpa terburu-buru.", image: "/demo/dealer-g3.jpg", art: dealerArt },
       ],
     },
     banner: {
@@ -751,6 +781,8 @@ export const demoSites: DemoSiteData[] = [
         { label: "Minggu", value: "10.00 – 16.00" },
       ],
       address: "Jl. Contoh No. 27, Kota Anda",
+      image: "/demo/dealer-contact.jpg",
+      alt: "Pelanggan tersenyum saat test drive mobil baru",
       note: "Contoh alamat dan jam buka — ganti dengan data bisnis Anda.",
     },
   },
@@ -760,6 +792,8 @@ export const demoSites: DemoSiteData[] = [
     category: "Hotel & Villa",
     brand: "VILA SENJA",
     brandSub: "Boutique Villa & Resort",
+    brandImage: "/demo/hotel-villa-brand.jpg",
+    footer: { image: "/demo/hotel-villa-footer.jpg", alt: "Kolam resort tropis saat matahari terbenam" },
     theme: {
       bg: "#fbf7f2",
       ink: "#221a15",
@@ -790,9 +824,9 @@ export const demoSites: DemoSiteData[] = [
       title: "Liburan terasa lebih privat.",
       text: "Nikmati waktu istirahat tanpa keramaian, dengan layanan yang tetap ramah.",
       items: [
-        { kicker: "01", title: "Kolam privat", text: "Nikmati kolam tanpa berbagi dengan tamu lain." },
-        { kicker: "02", title: "Lokasi tenang", text: "Jauh dari bising, tetap dekat ke tempat wisata utama." },
-        { kicker: "03", title: "Pesan langsung", text: "Cek ketersediaan dan pesan lewat WhatsApp, tanpa perantara." },
+        { kicker: "01", title: "Kolam privat", text: "Nikmati kolam tanpa berbagi dengan tamu lain.", image: "/demo/hotel-villa-v1.jpg", alt: "Kabana santai di tepi kolam villa mewah" },
+        { kicker: "02", title: "Lokasi tenang", text: "Jauh dari bising, tetap dekat ke tempat wisata utama.", image: "/demo/hotel-villa-v2.jpg", alt: "Buffet sarapan dengan buah segar di hotel" },
+        { kicker: "03", title: "Pesan langsung", text: "Cek ketersediaan dan pesan lewat WhatsApp, tanpa perantara.", image: "/demo/hotel-villa-v3.jpg", alt: "Kamar tidur nyaman dengan lampu meja dan kacamata" },
       ],
     },
     services: {
@@ -815,7 +849,7 @@ export const demoSites: DemoSiteData[] = [
       items: [
         { title: "Villa dengan kolam", caption: "Kolam privat menghadap taman.", image: "/demo/hotel-hero.jpg", art: hotelArt },
         { title: "Kamar utama", caption: "Tempat tidur nyaman dan pencahayaan hangat.", image: "/demo/hotel-banner.jpg", art: hotelArt },
-        { title: "Area bersantai", caption: "Tempat menikmati senja bersama.", art: hotelArt },
+        { title: "Area bersantai", caption: "Tempat menikmati senja bersama.", image: "/demo/hotel-villa-g3.jpg", art: hotelArt },
       ],
     },
     banner: {
@@ -844,6 +878,8 @@ export const demoSites: DemoSiteData[] = [
         { label: "Check-out", value: "12.00" },
       ],
       address: "Jl. Contoh No. 9, Kota Anda",
+      image: "/demo/hotel-villa-contact.jpg",
+      alt: "Tamu berdiskusi di resepsionis hotel",
       note: "Contoh alamat dan jam operasional — ganti dengan data properti Anda.",
     },
   },

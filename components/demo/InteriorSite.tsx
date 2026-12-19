@@ -130,7 +130,14 @@ export default function InteriorSite({ data }: { data: DemoSiteData }) {
             {values.items.map((item, index) => (
               <Reveal key={item.kicker} delay={index * 0.08}>
                 <div className="border-t pt-5" style={{ borderColor: theme.ink }}>
-                  <span className="demo-serif text-3xl" style={{ color: theme.accent }}>{item.kicker}</span>
+                  <ArtPanel
+                    art={hero.visual.art}
+                    image={item.image}
+                    label={item.alt ?? item.title}
+                    className="mt-5 aspect-[4/3] rounded-[1.4rem] border border-[var(--d-line)]"
+                    sizes="(max-width: 640px) 92vw, 30vw"
+                  />
+                  <span className="demo-serif mt-4 block text-3xl" style={{ color: theme.accent }}>{item.kicker}</span>
                   <h3 className="mt-2 text-lg font-bold tracking-tight">{item.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-[var(--d-muted)]">{item.text}</p>
                 </div>
@@ -223,11 +230,20 @@ export default function InteriorSite({ data }: { data: DemoSiteData }) {
       <section id="kontak" className="scroll-mt-28">
         <div className="mx-auto w-full max-w-6xl px-5 pb-16 sm:px-8">
           <Reveal>
-            <div className="grid gap-8 rounded-[2.25rem] px-6 py-12 sm:px-12 sm:py-16 lg:grid-cols-[1.1fr_0.9fr] lg:items-end" style={{ background: theme.ink, color: theme.bg }}>
+            <div className="grid gap-8 rounded-[2.25rem] px-6 py-12 sm:px-12 sm:py-16 lg:grid-cols-[1.05fr_0.7fr_0.8fr] lg:items-center" style={{ background: theme.ink, color: theme.bg }}>
               <div>
                 <p className="text-[11px] font-bold uppercase tracking-[0.2em] opacity-60">{contact.eyebrow}</p>
                 <h2 className="mt-3 max-w-xl text-3xl font-bold leading-[1.02] tracking-[-0.04em] sm:text-5xl">{contact.title}</h2>
                 <p className="mt-3 max-w-md text-sm leading-relaxed opacity-75">{contact.text}</p>
+              </div>
+              <div className="relative overflow-hidden rounded-[1.5rem] border border-white/15">
+                <ArtPanel
+                  art={hero.visual.art}
+                  image={contact.image}
+                  label={contact.alt ?? `${data.brand} — ${data.category}`}
+                  className="aspect-[4/3]"
+                  sizes="(max-width: 1024px) 92vw, 30vw"
+                />
               </div>
               <div className="flex flex-col items-start gap-4 lg:items-end">
                 {whatsAppUrl ? (
@@ -238,7 +254,7 @@ export default function InteriorSite({ data }: { data: DemoSiteData }) {
                 ) : null}
                 <DemoBackLink className="text-[var(--d-bg)]" />
               </div>
-              <div className="flex flex-wrap gap-x-8 gap-y-2 border-t border-white/15 pt-5 text-xs opacity-80 lg:col-span-2">
+              <div className="flex flex-wrap gap-x-8 gap-y-2 border-t border-white/15 pt-5 text-xs opacity-80 lg:col-span-3">
                 {contact.hours.map((row) => (
                   <p key={row.label}>
                     <span className="opacity-65">{row.label}:</span> <strong>{row.value}</strong>

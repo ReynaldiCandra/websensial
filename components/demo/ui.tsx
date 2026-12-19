@@ -124,8 +124,14 @@ export function DemoNav({
         style={tone === "plain" ? { borderColor: theme.line } : undefined}
       >
         <a href="#top" className="flex items-center gap-2.5">
-          <span className="grid h-8 w-8 place-items-center rounded-full text-[var(--d-on-accent)]" style={{ background: `linear-gradient(135deg, ${theme.accent}, ${theme.accent2})` }}>
-            <SparkIcon className="h-3 w-3" />
+          <span className="relative h-8 w-8 overflow-hidden rounded-full ring-2 ring-[var(--d-bg)]/40" style={{ background: `linear-gradient(135deg, ${theme.accent}, ${theme.accent2})` }}>
+            {data.brandImage ? (
+              <Image src={data.brandImage} alt="" fill sizes="32px" className="object-cover" />
+            ) : (
+              <span className="grid h-full w-full place-items-center text-[var(--d-on-accent)]">
+                <SparkIcon className="h-3 w-3" />
+              </span>
+            )}
           </span>
           <span className="leading-none">
             <span className="block text-sm font-extrabold tracking-tight">{data.brand}</span>
@@ -333,18 +339,65 @@ export function DemoBanner({
 }
 
 export function DemoFooter({ data }: { data: DemoSiteData }) {
-  const { theme } = data;
+  const { theme, footer, contact, hero } = data;
+  const whatsAppUrl = getDemoWhatsAppUrl(data);
+  const footerImage = footer?.image ?? data.banner.image;
+
   return (
     <footer className="border-t border-[var(--d-line)]">
-      <div className="mx-auto flex w-full max-w-6xl flex-col gap-4 px-5 py-8 text-xs text-[var(--d-muted)] sm:flex-row sm:items-center sm:justify-between sm:px-8">
-        <div className="flex items-center gap-2.5">
-          <span className="grid h-7 w-7 place-items-center rounded-full text-[var(--d-on-accent)]" style={{ background: `linear-gradient(135deg, ${theme.accent}, ${theme.accent2})` }}>
-            <SparkIcon className="h-2.5 w-2.5" />
-          </span>
-          <span className="font-bold text-[var(--d-ink)]">{data.brand}</span>
-          <span className="hidden sm:inline">· Demo konsep oleh WEBSENSIAL</span>
+      <div className="relative overflow-hidden">
+        <ArtPanel
+          art={data.banner.art}
+          image={footerImage}
+          label={footer?.alt ?? `${data.brand} — ${data.category}`}
+          className="absolute inset-0"
+          sizes="100vw"
+        />
+        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/60 to-black/30" />
+        <div className="relative mx-auto flex w-full max-w-6xl flex-col gap-6 px-5 py-10 text-white sm:flex-row sm:items-end sm:justify-between sm:px-8 sm:py-12">
+          <div>
+            <div className="flex items-center gap-2.5">
+              <span className="relative h-8 w-8 overflow-hidden rounded-full ring-2 ring-white/25" style={{ background: `linear-gradient(135deg, ${theme.accent}, ${theme.accent2})` }}>
+                {data.brandImage ? (
+                  <Image src={data.brandImage} alt="" fill sizes="32px" className="object-cover" />
+                ) : (
+                  <span className="grid h-full w-full place-items-center text-[var(--d-on-accent)]">
+                    <SparkIcon className="h-2.5 w-2.5" />
+                  </span>
+                )}
+              </span>
+              <span className="text-sm font-extrabold tracking-tight">{data.brand}</span>
+              <span className="hidden text-[10px] font-medium uppercase tracking-[0.22em] text-white/65 sm:inline">{data.brandSub}</span>
+            </div>
+            <p className="mt-4 max-w-md text-sm leading-relaxed text-white/80">{contact.address}</p>
+            <div className="mt-3 flex flex-wrap gap-x-6 gap-y-1.5 text-xs text-white/70">
+              {contact.hours.map((row) => (
+                <p key={row.label}>
+                  <span className="text-white/55">{row.label}:</span> <strong className="font-semibold text-white/90">{row.value}</strong>
+                </p>
+              ))}
+            </div>
+          </div>
+          <div className="flex flex-col items-start gap-3 sm:items-end">
+            {whatsAppUrl ? (
+              <a
+                href={whatsAppUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full px-5 py-3 text-xs font-bold text-[var(--d-on-accent)] shadow-lg transition-transform hover:-translate-y-0.5"
+                style={{ background: `linear-gradient(120deg, ${theme.accent}, ${theme.accent2})` }}
+              >
+                <WhatsAppIcon className="h-3.5 w-3.5" />
+                {hero.primaryCta}
+              </a>
+            ) : null}
+            <DemoBackLink className="text-white" />
+          </div>
         </div>
-        <p>Bukan bisnis nyata. Konten contoh untuk ilustrasi desain.</p>
+      </div>
+      <div className="mx-auto flex w-full max-w-6xl flex-col gap-2 px-5 py-5 text-[11px] text-[var(--d-muted)] sm:flex-row sm:items-center sm:justify-between sm:px-8">
+        <p>Bukan bisnis nyata. Demo konsep oleh WEBSENSIAL — konten contoh untuk ilustrasi desain.</p>
+        <p className="uppercase tracking-[0.16em]">{data.category}</p>
       </div>
     </footer>
   );

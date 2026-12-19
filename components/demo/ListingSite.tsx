@@ -187,6 +187,13 @@ export default function ListingSite({ data }: { data: DemoSiteData }) {
             {values.items.map((item, index) => (
               <Reveal key={item.kicker} delay={index * 0.08}>
                 <div className="border-t pt-6" style={{ borderColor: theme.accent }}>
+                  <ArtPanel
+                    art={hero.visual.art}
+                    image={item.image}
+                    label={item.alt ?? item.title}
+                    className="mb-6 aspect-[4/3] rounded-[1.4rem] border border-[var(--d-line)]"
+                    sizes="(max-width: 640px) 92vw, 30vw"
+                  />
                   <span className="demo-serif text-4xl" style={{ color: theme.accent }}>{item.kicker}</span>
                   <h3 className="mt-3 text-lg font-bold tracking-tight">{item.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-[var(--d-muted)]">{item.text}</p>
@@ -258,11 +265,20 @@ export default function ListingSite({ data }: { data: DemoSiteData }) {
               style={{ background: `linear-gradient(125deg, ${theme.ink} 0%, color-mix(in srgb, ${theme.accent} 55%, ${theme.ink}) 100%)`, color: theme.bg }}
             >
               <div aria-hidden="true" className="absolute -right-20 -top-20 h-64 w-64 rounded-full border border-white/10" />
-              <div className="relative grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
+              <div className="relative grid gap-8 lg:grid-cols-[1.05fr_0.7fr_0.8fr] lg:items-center">
                 <div>
                   <p className="text-[11px] font-bold uppercase tracking-[0.2em] opacity-70">{contact.eyebrow}</p>
                   <h2 className="mt-3 text-3xl font-bold leading-tight tracking-[-0.04em] sm:text-5xl">{contact.title}</h2>
                   <p className="mt-3 max-w-md text-sm leading-relaxed opacity-80">{contact.text}</p>
+                </div>
+                <div className="relative overflow-hidden rounded-[1.5rem] border border-white/15 shadow-2xl">
+                  <ArtPanel
+                    art={hero.visual.art}
+                    image={contact.image}
+                    label={contact.alt ?? `${data.brand} — ${data.category}`}
+                    className="aspect-[4/3]"
+                    sizes="(max-width: 1024px) 92vw, 30vw"
+                  />
                 </div>
                 <div className="flex flex-col items-start gap-3 lg:items-end">
                   {whatsAppUrl ? (

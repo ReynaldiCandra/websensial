@@ -113,12 +113,21 @@ export default function TravelSite({ data }: { data: DemoSiteData }) {
           <div className="mt-10 grid gap-6 sm:grid-cols-3">
             {values.items.map((item, index) => (
               <Reveal key={item.kicker} delay={index * 0.08}>
-                <div className="relative rounded-[1.6rem] border border-[var(--d-line)] bg-white/60 p-6">
-                  <span className="grid h-10 w-10 place-items-center rounded-full text-sm font-extrabold text-[var(--d-on-accent)]" style={{ background: `linear-gradient(135deg, ${theme.accent}, ${theme.accent2})` }}>
-                    {item.kicker}
-                  </span>
-                  <h3 className="mt-5 text-base font-bold tracking-tight">{item.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[var(--d-muted)]">{item.text}</p>
+                <div className="demo-card flex h-full flex-col overflow-hidden rounded-[1.6rem] bg-white/60">
+                  <ArtPanel
+                    art={hero.visual.art}
+                    image={item.image}
+                    label={item.alt ?? item.title}
+                    className="aspect-[4/3]"
+                    sizes="(max-width: 640px) 92vw, 30vw"
+                  />
+                  <div className="flex flex-1 flex-col p-6">
+                    <span className="grid h-10 w-10 place-items-center rounded-full text-sm font-extrabold text-[var(--d-on-accent)]" style={{ background: `linear-gradient(135deg, ${theme.accent}, ${theme.accent2})` }}>
+                      {item.kicker}
+                    </span>
+                    <h3 className="mt-5 text-base font-bold tracking-tight">{item.title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-[var(--d-muted)]">{item.text}</p>
+                  </div>
                 </div>
               </Reveal>
             ))}
@@ -221,30 +230,41 @@ export default function TravelSite({ data }: { data: DemoSiteData }) {
       <section id="kontak" className="scroll-mt-28">
         <div className="mx-auto w-full max-w-6xl px-5 pb-16 sm:px-8">
           <Reveal>
-            <div className="relative overflow-hidden rounded-[2.25rem] px-6 py-12 text-center sm:px-12 sm:py-16" style={{ background: `linear-gradient(130deg, ${theme.accent} 0%, ${theme.accent2} 100%)`, color: theme.onAccent }}>
+            <div className="relative overflow-hidden rounded-[2.25rem] px-6 py-10 sm:px-10 sm:py-12" style={{ background: `linear-gradient(130deg, ${theme.accent} 0%, ${theme.accent2} 100%)`, color: theme.onAccent }}>
               <div aria-hidden="true" className="absolute -left-24 -top-24 h-72 w-72 rounded-full bg-white/15 blur-3xl" />
-              <div className="relative">
-                <p className="text-[11px] font-bold uppercase tracking-[0.2em] opacity-80">{contact.eyebrow}</p>
-                <h2 className="mx-auto mt-3 max-w-2xl text-3xl font-bold leading-tight tracking-[-0.04em] sm:text-5xl">{contact.title}</h2>
-                <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed opacity-85">{contact.text}</p>
-                <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
-                  {whatsAppUrl ? (
-                    <a href={whatsAppUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2.5 rounded-full bg-white px-6 py-3.5 text-sm font-bold text-[var(--d-ink)] shadow-xl transition-transform hover:-translate-y-0.5">
-                      <WhatsAppIcon className="h-4 w-4" />
-                      {hero.primaryCta}
-                    </a>
-                  ) : null}
-                  <DemoBackLink className="text-current" />
+              <div className="relative grid gap-8 lg:grid-cols-[1.05fr_0.85fr] lg:items-center">
+                <div>
+                  <p className="text-[11px] font-bold uppercase tracking-[0.2em] opacity-80">{contact.eyebrow}</p>
+                  <h2 className="mt-3 max-w-xl text-3xl font-bold leading-tight tracking-[-0.04em] sm:text-5xl">{contact.title}</h2>
+                  <p className="mt-3 max-w-md text-sm leading-relaxed opacity-85">{contact.text}</p>
+                  <div className="mt-6 flex flex-wrap items-center gap-3">
+                    {whatsAppUrl ? (
+                      <a href={whatsAppUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2.5 rounded-full bg-white px-6 py-3.5 text-sm font-bold text-[var(--d-ink)] shadow-xl transition-transform hover:-translate-y-0.5">
+                        <WhatsAppIcon className="h-4 w-4" />
+                        {hero.primaryCta}
+                      </a>
+                    ) : null}
+                    <DemoBackLink className="text-current" />
+                  </div>
+                  <div className="mt-6 flex flex-wrap gap-x-8 gap-y-2 border-t border-black/10 pt-5 text-xs opacity-85">
+                    {contact.hours.map((row) => (
+                      <p key={row.label}>
+                        <span className="opacity-75">{row.label}:</span> <strong>{row.value}</strong>
+                      </p>
+                    ))}
+                    <p>{contact.address}</p>
+                  </div>
+                  <p className="mt-3 text-[11px] opacity-70">{contact.note}</p>
                 </div>
-                <div className="mx-auto mt-8 flex flex-wrap justify-center gap-x-8 gap-y-2 border-t border-black/10 pt-5 text-xs opacity-85">
-                  {contact.hours.map((row) => (
-                    <p key={row.label}>
-                      <span className="opacity-75">{row.label}:</span> <strong>{row.value}</strong>
-                    </p>
-                  ))}
-                  <p>{contact.address}</p>
+                <div className="relative overflow-hidden rounded-[1.6rem] border border-white/25 shadow-2xl">
+                  <ArtPanel
+                    art={hero.visual.art}
+                    image={contact.image}
+                    label={contact.alt ?? `${data.brand} — ${data.category}`}
+                    className="aspect-[4/3]"
+                    sizes="(max-width: 1024px) 92vw, 35vw"
+                  />
                 </div>
-                <p className="mt-3 text-[11px] opacity-70">{contact.note}</p>
               </div>
             </div>
           </Reveal>

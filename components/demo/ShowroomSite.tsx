@@ -170,10 +170,19 @@ export default function ShowroomSite({ data }: { data: DemoSiteData }) {
             <div className="grid gap-4 sm:grid-cols-3">
               {values.items.map((item, index) => (
                 <Reveal key={item.kicker} delay={index * 0.08}>
-                  <div className="h-full rounded-2xl border border-[var(--d-line)] p-5">
-                    <span className="demo-serif text-3xl" style={{ color: theme.accent }}>{item.kicker}</span>
-                    <h3 className="mt-4 text-base font-bold">{item.title}</h3>
-                    <p className="mt-2 text-xs leading-relaxed text-[var(--d-muted)]">{item.text}</p>
+                  <div className="flex h-full flex-col overflow-hidden rounded-2xl border border-[var(--d-line)]">
+                    <ArtPanel
+                      art={hero.visual.art}
+                      image={item.image}
+                      label={item.alt ?? item.title}
+                      className="aspect-[16/10]"
+                      sizes="(max-width: 640px) 92vw, 30vw"
+                    />
+                    <div className="flex flex-1 flex-col p-5">
+                      <span className="demo-serif text-3xl" style={{ color: theme.accent }}>{item.kicker}</span>
+                      <h3 className="mt-4 text-base font-bold">{item.title}</h3>
+                      <p className="mt-2 text-xs leading-relaxed text-[var(--d-muted)]">{item.text}</p>
+                    </div>
                   </div>
                 </Reveal>
               ))}
@@ -236,11 +245,20 @@ export default function ShowroomSite({ data }: { data: DemoSiteData }) {
           <Reveal>
             <div className="relative overflow-hidden rounded-[2rem] px-6 py-12 sm:px-12 sm:py-16" style={{ background: `linear-gradient(125deg, ${theme.accent} 0%, ${theme.accent2} 100%)`, color: theme.onAccent }}>
               <div aria-hidden="true" className="absolute inset-0 demo-grid-lines opacity-30" />
-              <div className="relative grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
+              <div className="relative grid gap-8 lg:grid-cols-[1.05fr_0.7fr_0.8fr] lg:items-center">
                 <div>
                   <p className="text-[11px] font-bold uppercase tracking-[0.22em] opacity-80">{contact.eyebrow}</p>
                   <h2 className="mt-3 text-3xl font-black uppercase leading-[0.98] tracking-[-0.03em] sm:text-5xl">{contact.title}</h2>
                   <p className="mt-3 max-w-md text-sm leading-relaxed opacity-90">{contact.text}</p>
+                </div>
+                <div className="relative overflow-hidden rounded-2xl border border-black/15 shadow-2xl">
+                  <ArtPanel
+                    art={hero.visual.art}
+                    image={contact.image}
+                    label={contact.alt ?? `${data.brand} — ${data.category}`}
+                    className="aspect-[4/3]"
+                    sizes="(max-width: 1024px) 92vw, 30vw"
+                  />
                 </div>
                 <div className="flex flex-col items-start gap-3 lg:items-end">
                   {whatsAppUrl ? (

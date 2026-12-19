@@ -108,12 +108,21 @@ export default function ClinicSite({ data }: { data: DemoSiteData }) {
           <div className="mt-10 grid gap-4 sm:grid-cols-3">
             {values.items.map((item, index) => (
               <Reveal key={item.kicker} delay={index * 0.08}>
-                <article className="demo-card h-full rounded-[1.6rem] bg-white/55 p-6">
-                  <span className="grid h-11 w-11 place-items-center rounded-2xl text-[var(--d-on-accent)]" style={{ background: `color-mix(in srgb, ${theme.accent} 88%, white)` }}>
-                    <CheckIcon className="h-5 w-5" />
-                  </span>
-                  <h3 className="mt-5 text-base font-bold tracking-tight">{item.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[var(--d-muted)]">{item.text}</p>
+                <article className="demo-card flex h-full flex-col overflow-hidden rounded-[1.6rem] bg-white/55">
+                  <ArtPanel
+                    art={hero.visual.art}
+                    image={item.image}
+                    label={item.alt ?? item.title}
+                    className="aspect-[4/3]"
+                    sizes="(max-width: 640px) 92vw, 30vw"
+                  />
+                  <div className="flex flex-1 flex-col p-6">
+                    <span className="grid h-11 w-11 place-items-center rounded-2xl text-[var(--d-on-accent)]" style={{ background: `color-mix(in srgb, ${theme.accent} 88%, white)` }}>
+                      <CheckIcon className="h-5 w-5" />
+                    </span>
+                    <h3 className="mt-5 text-base font-bold tracking-tight">{item.title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-[var(--d-muted)]">{item.text}</p>
+                  </div>
                 </article>
               </Reveal>
             ))}
@@ -209,7 +218,7 @@ export default function ClinicSite({ data }: { data: DemoSiteData }) {
         <div className="mx-auto w-full max-w-6xl px-5 pb-16 sm:px-8">
           <Reveal>
             <div
-              className="grid gap-8 rounded-[2.25rem] px-6 py-12 sm:px-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-center"
+              className="grid gap-8 rounded-[2.25rem] px-6 py-12 sm:px-12 lg:grid-cols-[1.05fr_0.7fr_0.8fr] lg:items-center"
               style={{ background: `linear-gradient(135deg, color-mix(in srgb, ${theme.accent} 16%, white), color-mix(in srgb, ${theme.accent2} 18%, white))`, border: `1px solid ${theme.line}` }}
             >
               <div>
@@ -225,6 +234,15 @@ export default function ClinicSite({ data }: { data: DemoSiteData }) {
                   <p>{contact.address}</p>
                 </div>
                 <p className="mt-3 text-[11px] text-[var(--d-muted)]">{contact.note}</p>
+              </div>
+              <div className="relative overflow-hidden rounded-[1.6rem] border border-[var(--d-line)] shadow-[0_24px_50px_-30px_var(--d-glow)]">
+                <ArtPanel
+                  art={hero.visual.art}
+                  image={contact.image}
+                  label={contact.alt ?? `${data.brand} — ${data.category}`}
+                  className="aspect-[4/3]"
+                  sizes="(max-width: 1024px) 92vw, 30vw"
+                />
               </div>
               <div className="flex flex-col items-start gap-4 lg:items-end">
                 {whatsAppUrl ? (
