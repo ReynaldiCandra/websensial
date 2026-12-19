@@ -12,6 +12,7 @@ import {
   DemoMarquee,
   DemoNav,
   FloatingWhatsApp,
+  HeroBackdrop,
   WhatsAppIcon,
   demoStyle,
   formatPrice,
@@ -36,15 +37,13 @@ export default function ShowroomSite({ data }: { data: DemoSiteData }) {
     <div className="demo-root min-h-screen" style={demoStyle(theme)}>
       <DemoNav data={data} links={LINKS} ctaLabel={hero.primaryCta} />
 
-      {/* Hero sporty */}
-      <section id="top" className="relative overflow-hidden">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-          <div className="demo-blob demo-blob-a -top-24 -left-24 h-[420px] w-[420px] opacity-25" />
-          <div className="demo-grid-lines absolute inset-0" />
-        </div>
+      {/* Hero berfoto */}
+      <section id="top" className="relative -mt-[68px] overflow-hidden">
+        <HeroBackdrop image={hero.visual.image} art={hero.visual.art} label={hero.visual.alt} tone="dark" />
+        <div aria-hidden="true" className="demo-shine pointer-events-none absolute inset-0 opacity-40" />
 
-        <div className="relative mx-auto grid w-full max-w-6xl items-center gap-10 px-5 pt-12 pb-10 sm:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:pt-16">
-          <Reveal>
+        <div className="relative mx-auto flex min-h-[560px] w-full max-w-6xl flex-col justify-center px-5 pt-32 pb-10 sm:min-h-[660px] sm:px-8 lg:pb-12">
+          <Reveal className="max-w-2xl">
             <p className="inline-flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.22em] text-[var(--d-accent)]">
               <span className="h-px w-8 bg-[var(--d-accent)]" aria-hidden="true" />
               {hero.badge}
@@ -68,24 +67,11 @@ export default function ShowroomSite({ data }: { data: DemoSiteData }) {
                 {hero.secondaryCta}
               </a>
             </div>
-          </Reveal>
 
-          <Reveal delay={0.1} className="relative">
-            <div aria-hidden="true" className="absolute -inset-2 rounded-[2.2rem] border border-[var(--d-accent)]/40" />
-            <ArtPanel
-              art={hero.visual.art}
-              image={hero.visual.image}
-              label={hero.visual.alt}
-              priority
-              sizes="(max-width: 1024px) 92vw, 44vw"
-              className="relative aspect-[4/3] rounded-[2rem] border border-[var(--d-line)] shadow-[0_40px_90px_-40px_var(--d-glow)] lg:aspect-[4/4.2]"
-            >
-              <div aria-hidden="true" className="demo-shine" />
-            </ArtPanel>
-            <div className="absolute bottom-4 left-4 right-4 flex flex-wrap gap-2">
+            <div className="mt-7 flex flex-wrap gap-2">
               {hero.chips.map((chip) => (
-                <span key={chip.label} className="demo-glass rounded-xl px-3.5 py-2 text-[11px] font-semibold">
-                  <span className="mr-1.5 text-[var(--d-muted)]">{chip.label}</span>
+                <span key={chip.label} className="rounded-xl border border-white/20 bg-black/30 px-3.5 py-2 text-[11px] font-semibold text-white backdrop-blur">
+                  <span className="mr-1.5 text-white/60">{chip.label}</span>
                   {chip.value}
                 </span>
               ))}
@@ -127,7 +113,7 @@ export default function ShowroomSite({ data }: { data: DemoSiteData }) {
                   className="demo-card flex h-full flex-col rounded-2xl p-6"
                   style={index === 0 ? { background: `linear-gradient(160deg, color-mix(in srgb, ${theme.accent} 20%, transparent), transparent 70%)` } : undefined}
                 >
-                  <ArtPanel art={slides.items[index % slides.items.length]?.art ?? ""} label={hero.visual.alt} className="aspect-[16/9] rounded-xl border border-[var(--d-line)]" sizes="(max-width: 640px) 92vw, 30vw" />
+                  <ArtPanel art={slides.items[index % slides.items.length]?.art ?? ""} image={slides.items[index % slides.items.length]?.image} label={`${item.name} — ${slides.items[index % slides.items.length]?.title ?? hero.visual.alt}`} className="aspect-[16/9] rounded-xl border border-[var(--d-line)]" sizes="(max-width: 640px) 92vw, 30vw" />
                   <div className="mt-5 flex items-center justify-between gap-3">
                     <h3 className="text-xl font-extrabold tracking-tight">{item.name}</h3>
                     {item.tag ? (

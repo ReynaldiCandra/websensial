@@ -12,6 +12,7 @@ import {
   DemoMarquee,
   DemoNav,
   FloatingWhatsApp,
+  HeroBackdrop,
   WhatsAppIcon,
   demoStyle,
   formatPrice,
@@ -34,32 +35,30 @@ export default function ResortSite({ data }: { data: DemoSiteData }) {
     <div className="demo-root min-h-screen" style={demoStyle(theme)}>
       <DemoNav data={data} links={LINKS} ctaLabel={hero.primaryCta} tone="plain" />
 
-      {/* Hero imersif + bar reservasi */}
-      <section id="top" className="relative">
-        <div className="mx-auto w-full max-w-6xl px-5 pt-6 sm:px-8 sm:pt-10">
-          <Reveal>
-            <ArtPanel
-              art={hero.visual.art}
-              image={hero.visual.image}
-              label={hero.visual.alt}
-              priority
-              sizes="(max-width: 1280px) 92vw, 72rem"
-              className="aspect-[4/3] rounded-[2.5rem] border border-[var(--d-line)] shadow-[0_34px_80px_-44px_var(--d-glow)] sm:aspect-[16/8]"
-            >
-              <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/25 to-black/10" />
-              <div aria-hidden="true" className="absolute inset-0 demo-shine" />
-              <div className="absolute inset-0 flex flex-col justify-end p-6 text-white sm:p-10 lg:p-14">
-                <p className="inline-flex w-fit items-center gap-2 rounded-full border border-white/25 bg-black/25 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] backdrop-blur">
-                  <span className="demo-pulse-dot" aria-hidden="true" />
-                  {hero.badge}
-                </p>
-                <h1 className="mt-4 max-w-3xl text-[clamp(2.5rem,6.5vw,5rem)] font-bold leading-[0.95] tracking-[-0.05em] text-balance">
-                  {hero.titleTop}{" "}
-                  <span className="demo-serif" style={{ color: theme.accent2 }}>{hero.titleItalic}</span>
-                </h1>
-                <p className="mt-3 max-w-md text-sm font-medium leading-snug text-white/90 sm:text-base">{hero.text}</p>
-              </div>
-            </ArtPanel>
+      {/* Hero berfoto + bar reservasi */}
+      <section id="top" className="relative -mt-[68px] overflow-hidden">
+        <HeroBackdrop image={hero.visual.image} art={hero.visual.art} label={hero.visual.alt} tone="dark" />
+        <div aria-hidden="true" className="demo-shine pointer-events-none absolute inset-0 opacity-40" />
+
+        <div className="relative mx-auto w-full max-w-6xl px-5 sm:px-8">
+          <Reveal className="flex min-h-[560px] flex-col justify-end pt-32 pb-16 text-white sm:min-h-[680px] sm:pb-20 lg:min-h-[720px]">
+            <p className="inline-flex w-fit items-center gap-2 rounded-full border border-white/25 bg-black/25 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] backdrop-blur">
+              <span className="demo-pulse-dot" aria-hidden="true" />
+              {hero.badge}
+            </p>
+            <h1 className="mt-4 max-w-3xl text-[clamp(2.5rem,6.5vw,5rem)] font-bold leading-[0.95] tracking-[-0.05em] text-balance">
+              {hero.titleTop}{" "}
+              <span className="demo-serif" style={{ color: theme.accent2 }}>{hero.titleItalic}</span>
+            </h1>
+            <p className="mt-4 max-w-md text-base font-semibold leading-snug text-white sm:text-lg">{hero.titleBottom}</p>
+            <p className="mt-2 max-w-md text-sm leading-relaxed text-white/80 sm:text-base">{hero.text}</p>
+            <div className="mt-5 flex flex-wrap gap-2">
+              {hero.chips.map((chip) => (
+                <span key={chip.label} className="rounded-full border border-white/25 bg-black/25 px-4 py-2 text-[11px] font-semibold text-white backdrop-blur">
+                  {chip.label}: {chip.value}
+                </span>
+              ))}
+            </div>
           </Reveal>
 
           <Reveal delay={0.12} className="relative z-10 -mt-10 px-2 sm:-mt-12 sm:px-8">

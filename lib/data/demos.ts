@@ -57,6 +57,7 @@ export type DemoSiteData = {
     primaryCta: string;
     secondaryCta: string;
     visual: DemoVisual;
+    background?: string;
     chips: { label: string; value: string }[];
   };
   marquee: string[];
@@ -619,6 +620,7 @@ export const demoSites: DemoSiteData[] = [
       primaryCta: "Konsultasi desain",
       secondaryCta: "Lihat portofolio",
       visual: { image: "/demo/interior-hero.jpg", art: interiorArt, alt: "Ruang tamu modern elegan dengan pencahayaan hangat" },
+      background: "/demo/interior-hero-bg.jpg",
       chips: [
         { label: "Konsultasi", value: "Online / offline" },
         { label: "Pengerjaan", value: "Sesuai jadwal" },

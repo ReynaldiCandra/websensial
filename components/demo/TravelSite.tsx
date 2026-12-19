@@ -12,6 +12,7 @@ import {
   DemoMarquee,
   DemoNav,
   FloatingWhatsApp,
+  HeroBackdrop,
   WhatsAppIcon,
   demoStyle,
   formatPrice,
@@ -29,34 +30,32 @@ const LINKS = [
 export default function TravelSite({ data }: { data: DemoSiteData }) {
   const { theme, hero, values, services, slides, faq, contact } = data;
   const whatsAppUrl = getDemoWhatsAppUrl(data);
+  const packageImages = [...values.items.map((item) => item.image), ...slides.items.map((item) => item.image)];
 
   return (
     <div className="demo-root min-h-screen" style={demoStyle(theme)}>
       <DemoNav data={data} links={LINKS} ctaLabel={hero.primaryCta} tone="plain" />
 
-      {/* Hero tengah + pencarian paket */}
-      <section id="top" className="relative overflow-hidden">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-          <div className="demo-blob demo-blob-a -top-40 left-1/4 h-[420px] w-[420px] opacity-25" />
-          <div className="demo-blob demo-blob-b top-10 right-0 h-[360px] w-[360px] opacity-20" />
-        </div>
+      {/* Hero berfoto + pencarian paket */}
+      <section id="top" className="relative -mt-[68px] overflow-hidden">
+        <HeroBackdrop image={hero.visual.image} art={hero.visual.art} label={hero.visual.alt} tone="center" />
 
-        <div className="relative mx-auto w-full max-w-4xl px-5 pt-12 text-center sm:px-8 sm:pt-16">
+        <div className="relative mx-auto flex min-h-[600px] w-full max-w-4xl flex-col justify-center px-5 pt-32 pb-16 text-center sm:min-h-[680px] sm:px-8">
           <Reveal>
-            <p className="inline-flex items-center gap-2 rounded-full border border-[var(--d-line)] bg-white/70 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--d-muted)] backdrop-blur">
+            <p className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-black/25 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-white/85 backdrop-blur">
               <span className="demo-pulse-dot" aria-hidden="true" />
               {hero.badge}
             </p>
-            <h1 className="mt-6 text-[clamp(2.75rem,7vw,5.25rem)] font-bold leading-[0.95] tracking-[-0.055em] text-balance">
+            <h1 className="mt-6 text-[clamp(2.75rem,7vw,5.25rem)] font-bold leading-[0.95] tracking-[-0.055em] text-balance text-white">
               {hero.titleTop}{" "}
-              <span className="demo-serif block" style={{ color: theme.accent }}>{hero.titleItalic}</span>
+              <span className="demo-serif block" style={{ color: "#a5f3fc" }}>{hero.titleItalic}</span>
             </h1>
-            <p className="mx-auto mt-4 max-w-xl text-base font-medium leading-snug sm:text-lg">{hero.titleBottom}</p>
-            <p className="mx-auto mt-3 max-w-lg text-sm leading-relaxed text-[var(--d-muted)] sm:text-base">{hero.text}</p>
+            <p className="mx-auto mt-4 max-w-xl text-base font-medium leading-snug text-white/90 sm:text-lg">{hero.titleBottom}</p>
+            <p className="mx-auto mt-3 max-w-lg text-sm leading-relaxed text-white/75 sm:text-base">{hero.text}</p>
           </Reveal>
 
           <Reveal delay={0.08} className="mt-8">
-            <div className="demo-card grid gap-2 rounded-[1.6rem] p-2.5 sm:grid-cols-[1.2fr_1fr_1fr_auto] sm:items-center sm:rounded-full">
+            <div className="grid gap-2 rounded-[1.6rem] border p-2.5 shadow-[0_28px_60px_-30px_rgba(0,0,0,0.6)] sm:grid-cols-[1.2fr_1fr_1fr_auto] sm:items-center sm:rounded-full" style={{ background: "var(--d-bg)", borderColor: theme.line }}>
               {[
                 { label: "Destinasi", value: "Mau ke mana?" },
                 { label: "Tanggal", value: "Pilih tanggal" },
@@ -73,28 +72,14 @@ export default function TravelSite({ data }: { data: DemoSiteData }) {
               </a>
             </div>
           </Reveal>
-        </div>
 
-        <div className="relative mx-auto w-full max-w-6xl px-5 pt-10 sm:px-8">
-          <Reveal delay={0.12}>
-            <ArtPanel
-              art={hero.visual.art}
-              image={hero.visual.image}
-              label={hero.visual.alt}
-              priority
-              sizes="(max-width: 1280px) 92vw, 72rem"
-              className="aspect-[16/10] rounded-[2.5rem] border border-[var(--d-line)] shadow-[0_34px_70px_-42px_var(--d-glow)] sm:aspect-[21/8]"
-            >
-              <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent" />
-              <div className="absolute bottom-5 left-5 flex flex-wrap gap-2 sm:bottom-7 sm:left-7">
-                {hero.chips.map((chip) => (
-                  <span key={chip.label} className="demo-glass rounded-full px-4 py-2 text-[11px] font-semibold text-white">
-                    {chip.label}: {chip.value}
-                  </span>
-                ))}
-              </div>
-            </ArtPanel>
-          </Reveal>
+          <div className="mt-6 flex flex-wrap justify-center gap-2">
+            {hero.chips.map((chip) => (
+              <span key={chip.label} className="rounded-full border border-white/25 bg-black/25 px-4 py-2 text-[11px] font-semibold text-white backdrop-blur">
+                {chip.label}: {chip.value}
+              </span>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -153,6 +138,13 @@ export default function TravelSite({ data }: { data: DemoSiteData }) {
                   className="demo-card flex h-full flex-col rounded-[1.7rem] p-6"
                   style={index === 0 ? { background: `linear-gradient(150deg, ${theme.accent} 0%, ${theme.accent2} 100%)`, color: theme.onAccent, borderColor: "transparent" } : { background: "var(--d-bg)" }}
                 >
+                  <ArtPanel
+                    art={hero.visual.art}
+                    image={packageImages[index % packageImages.length]}
+                    label={`${item.name} — contoh suasana`}
+                    className="mb-5 aspect-[16/9] rounded-[1.2rem]"
+                    sizes="(max-width: 640px) 92vw, 30vw"
+                  />
                   <div className="flex items-center justify-between gap-3">
                     <span className={`text-[10px] font-semibold uppercase tracking-[0.14em] ${index === 0 ? "opacity-80" : "text-[var(--d-muted)]"}`}>{item.meta}</span>
                     {item.tag ? (

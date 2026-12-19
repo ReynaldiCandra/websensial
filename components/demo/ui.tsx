@@ -80,7 +80,7 @@ export function ArtPanel({
   children?: ReactNode;
 }) {
   return (
-    <div role="img" aria-label={label} className={`relative overflow-hidden ${className}`} style={{ background: art }}>
+    <div role="img" aria-label={label} className={`${className.split(/\s+/).includes("absolute") ? "" : "relative "}overflow-hidden ${className}`} style={{ background: art }}>
       {image ? (
         <Image src={image} alt={alt ?? label} fill priority={priority} sizes={sizes} className="object-cover" />
       ) : (
@@ -96,6 +96,37 @@ export function ArtPanel({
         </>
       )}
       {children}
+    </div>
+  );
+}
+
+export function HeroBackdrop({
+  image,
+  art,
+  label,
+  tone = "dark",
+}: {
+  image?: string;
+  art: string;
+  label: string;
+  tone?: "dark" | "light" | "center";
+}) {
+  return (
+    <div aria-hidden="true" className="absolute inset-0 overflow-hidden">
+      <ArtPanel art={art} image={image} label={label} priority sizes="100vw" className="absolute inset-0" />
+      {tone === "dark" ? (
+        <>
+          <div className="absolute inset-0" style={{ background: "linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.18) 38%, rgba(0,0,0,0.82) 100%)" }} />
+          <div className="absolute inset-0 hidden sm:block" style={{ background: "linear-gradient(90deg, rgba(4,6,6,0.94) 0%, rgba(4,6,6,0.76) 44%, rgba(4,6,6,0.12) 100%)" }} />
+        </>
+      ) : tone === "center" ? (
+        <div className="absolute inset-0" style={{ background: "linear-gradient(180deg, rgba(4,10,18,0.5) 0%, rgba(4,10,18,0.42) 45%, rgba(4,10,18,0.82) 100%)" }} />
+      ) : (
+        <>
+          <div className="absolute inset-0 sm:hidden" style={{ background: "linear-gradient(180deg, var(--d-bg) 0%, var(--d-bg) 55%, color-mix(in srgb, var(--d-bg) 84%, transparent) 100%)" }} />
+          <div className="absolute inset-0 hidden sm:block" style={{ background: "linear-gradient(90deg, var(--d-bg) 0%, color-mix(in srgb, var(--d-bg) 95%, transparent) 36%, color-mix(in srgb, var(--d-bg) 62%, transparent) 66%, color-mix(in srgb, var(--d-bg) 8%, transparent) 100%)" }} />
+        </>
+      )}
     </div>
   );
 }
@@ -121,7 +152,7 @@ export function DemoNav({
         className={`mx-auto flex w-full max-w-6xl items-center justify-between gap-3 rounded-full px-4 py-2.5 sm:px-5 ${
           tone === "glass" ? "demo-glass" : "border border-transparent bg-[var(--d-bg)]/85 backdrop-blur-xl"
         }`}
-        style={tone === "plain" ? { borderColor: theme.line } : undefined}
+        style={tone === "plain" ? { borderColor: theme.line } : { background: "color-mix(in srgb, var(--d-bg) 78%, transparent)", borderColor: theme.line }}
       >
         <a href="#top" className="flex items-center gap-2.5">
           <span className="relative h-8 w-8 overflow-hidden rounded-full ring-2 ring-[var(--d-bg)]/40" style={{ background: `linear-gradient(135deg, ${theme.accent}, ${theme.accent2})` }}>

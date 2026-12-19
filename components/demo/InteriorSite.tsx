@@ -11,6 +11,7 @@ import {
   DemoFooter,
   DemoNav,
   FloatingWhatsApp,
+  HeroBackdrop,
   WhatsAppIcon,
   demoStyle,
   formatPrice,
@@ -34,9 +35,11 @@ export default function InteriorSite({ data }: { data: DemoSiteData }) {
     <div className="demo-root min-h-screen" style={demoStyle(theme)}>
       <DemoNav data={data} links={LINKS} ctaLabel={hero.primaryCta} tone="plain" />
 
-      {/* Hero editorial minimal */}
-      <section id="top" className="relative">
-        <div className="mx-auto w-full max-w-6xl px-5 pt-12 sm:px-8 sm:pt-16">
+      {/* Hero editorial dengan foto latar */}
+      <section id="top" className="relative -mt-[68px] overflow-hidden">
+        <HeroBackdrop image={hero.background ?? hero.visual.image} art={hero.visual.art} label={hero.visual.alt} tone="light" />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 hidden sm:block" style={{ background: "linear-gradient(90deg, transparent 40%, color-mix(in srgb, var(--d-bg) 82%, transparent) 70%, color-mix(in srgb, var(--d-bg) 74%, transparent) 100%)" }} />
+        <div className="relative mx-auto w-full max-w-6xl px-5 pt-32 sm:px-8 sm:pt-40">
           <Reveal className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--d-muted)]">
             <span>{hero.badge}</span>
             <span>Rumah · Kantor · F&amp;B</span>
@@ -71,7 +74,7 @@ export default function InteriorSite({ data }: { data: DemoSiteData }) {
         </div>
 
         {/* Kolase asimetris */}
-        <div className="mx-auto mt-12 grid w-full max-w-6xl gap-4 px-5 sm:px-8 lg:grid-cols-[1.1fr_0.9fr]">
+        <div className="relative mx-auto mt-12 grid w-full max-w-6xl gap-4 px-5 sm:px-8 lg:grid-cols-[1.1fr_0.9fr]">
           <Reveal>
             <ArtPanel
               art={firstSlide?.art ?? ""}

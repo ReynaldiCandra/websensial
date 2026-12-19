@@ -7,7 +7,7 @@ import { motion, useReducedMotion, useScroll, useSpring } from "motion/react";
 import Reveal from "@/components/motion/Reveal";
 import { getWhatsAppUrl, siteConfig } from "@/lib/data/site";
 import type { DemoSiteData } from "@/lib/data/demos";
-import { ArtPanel, DemoBanner, DemoFooter } from "./ui";
+import { ArtPanel, DemoBanner, DemoFooter, HeroBackdrop } from "./ui";
 import "./demo.css";
 
 type ArrowProps = { className?: string };
@@ -94,7 +94,7 @@ export default function DemoSite({ data }: { data: DemoSiteData }) {
 
       {/* ── Nav ─────────────────────────────────────────────────────────── */}
       <header className="sticky top-0 z-50 px-4 pt-4 sm:px-6">
-        <div className="demo-glass mx-auto flex w-full max-w-6xl items-center justify-between gap-3 rounded-full px-4 py-2.5 sm:px-5">
+        <div className="demo-glass mx-auto flex w-full max-w-6xl items-center justify-between gap-3 rounded-full px-4 py-2.5 sm:px-5" style={{ background: "color-mix(in srgb, var(--d-bg) 78%, transparent)", borderColor: theme.line }}>
           <a href="#top" className="flex items-center gap-2.5">
             <span className="relative h-8 w-8 overflow-hidden rounded-full ring-2 ring-[var(--d-bg)]/40" style={{ background: `linear-gradient(135deg, ${theme.accent}, ${theme.accent2})` }}>
               {data.brandImage ? (
@@ -181,15 +181,12 @@ export default function DemoSite({ data }: { data: DemoSiteData }) {
       </header>
 
       {/* ── Hero ────────────────────────────────────────────────────────── */}
-      <section id="top" className="relative overflow-hidden">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-          <div className="demo-blob demo-blob-a -top-24 -left-24 h-[420px] w-[420px] opacity-30" />
-          <div className="demo-blob demo-blob-b top-1/3 -right-32 h-[380px] w-[380px] opacity-20" />
-          <div className="demo-grid-lines absolute inset-0" />
-        </div>
+      <section id="top" className="relative -mt-[68px] overflow-hidden">
+        <HeroBackdrop image={hero.visual.image} art={hero.visual.art} label={hero.visual.alt} tone="dark" />
+        <div aria-hidden="true" className="demo-shine pointer-events-none absolute inset-0 opacity-50" />
 
-        <div className="relative mx-auto grid w-full max-w-6xl items-center gap-12 px-5 pt-12 pb-16 sm:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10 lg:pt-20 lg:pb-24">
-          <Reveal>
+        <div className="relative mx-auto flex min-h-[560px] w-full max-w-6xl flex-col justify-center px-5 pt-32 pb-16 sm:min-h-[640px] sm:px-8 sm:pb-20 lg:min-h-[700px]">
+          <Reveal className="max-w-2xl">
             <p className="demo-glass inline-flex items-center gap-2.5 rounded-full px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--d-muted)]">
               <span className="demo-pulse-dot" aria-hidden="true" />
               {hero.badge}
@@ -229,43 +226,13 @@ export default function DemoSite({ data }: { data: DemoSiteData }) {
             <p className="mt-6 text-[11px] leading-relaxed text-[var(--d-muted)]">
               Contoh konsep tampilan. Nama, foto, harga, dan konten akan diganti dengan data bisnis Anda.
             </p>
-          </Reveal>
-
-          <Reveal delay={0.12} className="relative">
-            <div className="demo-hero-visual relative overflow-hidden rounded-[2rem] border border-[var(--d-line)] shadow-[0_40px_90px_-40px_var(--d-glow)]">
-              <div className="relative aspect-[4/3] lg:aspect-[4/4.4]">
-                {hero.visual.image ? (
-                  <Image src={hero.visual.image} alt={hero.visual.alt} fill priority sizes="(max-width: 1024px) 92vw, 44vw" className="object-cover" />
-                ) : (
-                  <ArtPanel art={hero.visual.art} label={hero.visual.alt} className="absolute inset-0" />
-                )}
-                <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
-                <div aria-hidden="true" className="demo-shine" />
-              </div>
-
-              <div className="absolute right-4 top-4 sm:right-5 sm:top-5">
-                <div className="demo-glass demo-float-slow flex items-center gap-3 rounded-2xl px-3.5 py-2.5">
-                  <span className="grid h-8 w-8 place-items-center rounded-full text-[var(--d-on-accent)]" style={{ background: `linear-gradient(135deg, ${theme.accent}, ${theme.accent2})` }}>
-                    <SparkIcon className="h-3 w-3" />
-                  </span>
-                  <span className="leading-tight">
-                    <span className="block text-[9px] font-semibold uppercase tracking-[0.16em] text-[var(--d-muted)]">{hero.chips[0]?.label}</span>
-                    <span className="block text-xs font-bold">{hero.chips[0]?.value}</span>
-                  </span>
-                </div>
-              </div>
-
-              <div className="absolute bottom-4 left-4 sm:bottom-5 sm:left-5">
-                <div className="demo-glass demo-float-fast flex items-center gap-3 rounded-2xl px-3.5 py-2.5">
-                  <span className="relative grid h-8 w-8 place-items-center rounded-full bg-[var(--d-ink)]/10">
-                    <WhatsAppIcon className="h-3.5 w-3.5" />
-                  </span>
-                  <span className="leading-tight">
-                    <span className="block text-[9px] font-semibold uppercase tracking-[0.16em] text-[var(--d-muted)]">{hero.chips[1]?.label}</span>
-                    <span className="block text-xs font-bold">{hero.chips[1]?.value}</span>
-                  </span>
-                </div>
-              </div>
+            <div className="mt-8 flex flex-wrap gap-2.5">
+              {hero.chips.map((chip) => (
+                <span key={chip.label} className="demo-glass rounded-2xl px-4 py-2.5 text-xs leading-tight">
+                  <span className="block text-[9px] font-semibold uppercase tracking-[0.16em] text-[var(--d-muted)]">{chip.label}</span>
+                  <span className="mt-0.5 block font-bold">{chip.value}</span>
+                </span>
+              ))}
             </div>
           </Reveal>
         </div>

@@ -12,6 +12,7 @@ import {
   DemoFooter,
   DemoNav,
   FloatingWhatsApp,
+  HeroBackdrop,
   WhatsAppIcon,
   demoStyle,
   formatPrice,
@@ -34,14 +35,12 @@ export default function ClinicSite({ data }: { data: DemoSiteData }) {
     <div className="demo-root min-h-screen" style={demoStyle(theme)}>
       <DemoNav data={data} links={LINKS} ctaLabel={hero.primaryCta} tone="plain" />
 
-      {/* Hero bersih + kartu janji temu */}
-      <section id="top" className="relative overflow-hidden">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-          <div className="demo-blob demo-blob-a -top-40 left-1/2 h-[460px] w-[560px] -translate-x-1/2 opacity-20" />
-        </div>
+      {/* Hero berfoto + kartu janji temu */}
+      <section id="top" className="relative -mt-[68px] overflow-hidden">
+        <HeroBackdrop image={hero.visual.image} art={hero.visual.art} label={hero.visual.alt} tone="light" />
 
-        <div className="relative mx-auto w-full max-w-4xl px-5 pt-12 text-center sm:px-8 sm:pt-16">
-          <Reveal>
+        <div className="relative mx-auto flex min-h-[560px] w-full max-w-6xl flex-col justify-center px-5 pt-32 pb-16 sm:min-h-[660px] sm:px-8 sm:pt-36 sm:pb-20">
+          <Reveal className="max-w-2xl">
             <p className="inline-flex items-center gap-2 rounded-full border border-[var(--d-line)] bg-white/70 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--d-muted)] backdrop-blur">
               <span className="demo-pulse-dot" aria-hidden="true" />
               {hero.badge}
@@ -50,27 +49,12 @@ export default function ClinicSite({ data }: { data: DemoSiteData }) {
               {hero.titleTop}{" "}
               <span style={{ color: theme.accent }}>{hero.titleItalic}</span>
             </h1>
-            <p className="mx-auto mt-4 max-w-xl text-base font-medium leading-snug sm:text-lg">{hero.titleBottom}</p>
-            <p className="mx-auto mt-3 max-w-lg text-sm leading-relaxed text-[var(--d-muted)] sm:text-base">{hero.text}</p>
-          </Reveal>
-        </div>
-
-        <div className="relative mx-auto w-full max-w-6xl px-5 pt-10 sm:px-8">
-          <Reveal delay={0.1}>
-            <ArtPanel
-              art={hero.visual.art}
-              image={hero.visual.image}
-              label={hero.visual.alt}
-              priority
-              sizes="(max-width: 1280px) 92vw, 72rem"
-              className="aspect-[16/9] rounded-[2.5rem] border border-[var(--d-line)] shadow-[0_30px_70px_-40px_var(--d-glow)] sm:aspect-[16/7]"
-            >
-              <div aria-hidden="true" className="demo-shine" />
-            </ArtPanel>
+            <p className="mt-4 max-w-xl text-base font-medium leading-snug sm:text-lg">{hero.titleBottom}</p>
+            <p className="mt-3 max-w-lg text-sm leading-relaxed text-[var(--d-muted)] sm:text-base">{hero.text}</p>
           </Reveal>
 
-          <Reveal delay={0.16} className="relative z-10 -mt-10 px-2 sm:-mt-14 sm:px-8">
-            <div className="demo-glass rounded-[1.9rem] p-4 shadow-[0_28px_60px_-36px_var(--d-glow)] sm:p-5" style={{ background: theme.bg }}>
+          <Reveal delay={0.14} className="mt-10">
+            <div className="demo-glass rounded-[1.9rem] p-4 shadow-[0_28px_60px_-36px_var(--d-glow)] sm:p-5" style={{ background: "color-mix(in srgb, var(--d-bg) 88%, transparent)" }}>
               <div className="grid gap-3 sm:grid-cols-[1fr_1fr_1fr_auto] sm:items-center">
                 {[
                   { label: "Layanan", value: services.items[0]?.name ?? "Konsultasi" },

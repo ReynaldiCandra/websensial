@@ -12,6 +12,7 @@ import {
   DemoBanner,
   DemoNav,
   FloatingWhatsApp,
+  HeroBackdrop,
   WhatsAppIcon,
   demoStyle,
   formatPrice,
@@ -30,52 +31,58 @@ export default function ListingSite({ data }: { data: DemoSiteData }) {
   const { theme, hero, values, services, slides, faq, contact } = data;
   const whatsAppUrl = getDemoWhatsAppUrl(data);
   const [featured, ...rest] = services.items;
+  const restImages = [slides.items[1]?.image, "/demo/properti-g3.jpg", values.items[0]?.image, values.items[1]?.image, contact.image];
 
   return (
     <div className="demo-root min-h-screen" style={demoStyle(theme)}>
       <DemoNav data={data} links={LINKS} ctaLabel={hero.primaryCta} tone="plain" />
 
-      {/* Hero editorial + pencarian */}
-      <section id="top" className="relative overflow-hidden">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-          <div className="demo-blob demo-blob-a -top-32 right-0 h-[420px] w-[420px] opacity-20" />
-          <div className="demo-grid-lines absolute inset-0" />
-        </div>
+      {/* Hero berfoto + pencarian */}
+      <section id="top" className="relative -mt-[68px] overflow-hidden">
+        <HeroBackdrop image={hero.visual.image} art={hero.visual.art} label={hero.visual.alt} tone="dark" />
+        <div aria-hidden="true" className="demo-shine pointer-events-none absolute inset-0 opacity-40" />
 
-        <div className="relative mx-auto w-full max-w-6xl px-5 pt-12 pb-10 sm:px-8 sm:pt-16">
-          <Reveal>
-            <p className="flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.2em] text-[var(--d-accent)]">
-              <span className="h-px w-8 bg-[var(--d-accent)]" aria-hidden="true" />
+        <div className="relative mx-auto flex min-h-[600px] w-full max-w-6xl flex-col justify-center px-5 pt-32 pb-16 sm:min-h-[680px] sm:px-8 lg:pb-20">
+          <Reveal className="max-w-3xl">
+            <p className="flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.2em] text-white/80">
+              <span className="h-px w-8 bg-white/60" aria-hidden="true" />
               {hero.badge}
             </p>
-            <h1 className="mt-5 max-w-4xl text-[clamp(2.75rem,7vw,5.5rem)] font-bold leading-[0.95] tracking-[-0.055em] text-balance">
+            <h1 className="mt-5 max-w-4xl text-[clamp(2.75rem,7vw,5.5rem)] font-bold leading-[0.95] tracking-[-0.055em] text-balance text-white">
               {hero.titleTop}{" "}
-              <span className="demo-serif" style={{ color: theme.accent }}>{hero.titleItalic}</span>
+              <span className="demo-serif" style={{ color: theme.accent2 }}>{hero.titleItalic}</span>
             </h1>
+            <p className="mt-5 max-w-md text-base font-medium leading-snug text-white/90 sm:text-lg">{hero.titleBottom}</p>
             <div className="mt-6 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-              <p className="max-w-md text-sm leading-relaxed text-[var(--d-muted)] sm:text-base">{hero.text}</p>
+              <p className="max-w-md text-sm leading-relaxed text-white/80 sm:text-base">{hero.text}</p>
               <div className="flex flex-wrap items-center gap-3">
                 {whatsAppUrl ? (
                   <a
                     href={whatsAppUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2.5 rounded-full px-6 py-3.5 text-sm font-bold text-[var(--d-on-accent)] shadow-[0_16px_36px_-18px_var(--d-glow)] transition-transform hover:-translate-y-0.5"
-                    style={{ background: theme.accent }}
+                    className="inline-flex items-center gap-2.5 rounded-full bg-white px-6 py-3.5 text-sm font-bold text-[var(--d-ink)] shadow-[0_16px_36px_-18px_rgba(0,0,0,0.6)] transition-transform hover:-translate-y-0.5"
                   >
                     <WhatsAppIcon className="h-4 w-4" />
                     {hero.primaryCta}
                   </a>
                 ) : null}
-                <a href="#listing" className="inline-flex items-center gap-2 rounded-full border border-[var(--d-line)] px-6 py-3.5 text-sm font-semibold transition-colors hover:border-[var(--d-accent)]/60">
+                <a href="#listing" className="inline-flex items-center gap-2 rounded-full border border-white/40 px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:border-white">
                   {hero.secondaryCta}
                 </a>
               </div>
             </div>
+            <div className="mt-7 flex flex-wrap gap-2.5">
+              {hero.chips.map((chip) => (
+                <span key={chip.label} className="rounded-full border border-white/25 bg-black/25 px-4 py-2 text-[11px] font-semibold text-white backdrop-blur">
+                  {chip.label}: {chip.value}
+                </span>
+              ))}
+            </div>
           </Reveal>
 
           <Reveal delay={0.1} className="mt-10">
-            <div className="demo-card grid gap-3 rounded-[1.6rem] p-3 sm:grid-cols-[1.2fr_1fr_1fr_auto] sm:items-center sm:rounded-full">
+            <div className="grid gap-3 rounded-[1.6rem] border p-3 shadow-[0_28px_60px_-30px_rgba(0,0,0,0.55)] sm:grid-cols-[1.2fr_1fr_1fr_auto] sm:items-center sm:rounded-full" style={{ background: "var(--d-bg)", borderColor: theme.line }}>
               {[
                 { label: "Lokasi", value: "Kota atau area" },
                 { label: "Tipe properti", value: "Rumah / ruko / tanah" },
@@ -151,6 +158,13 @@ export default function ListingSite({ data }: { data: DemoSiteData }) {
               {rest.map((item, index) => (
                 <Reveal key={item.name} delay={Math.min(index * 0.05, 0.25)}>
                   <article className="demo-card flex h-full flex-col rounded-[1.6rem] p-6">
+                    <ArtPanel
+                      art={hero.visual.art}
+                      image={restImages[index % restImages.length]}
+                      label={`${item.name} — contoh tampilan`}
+                      className="mb-5 aspect-[16/10] rounded-[1.2rem] border border-[var(--d-line)]"
+                      sizes="(max-width: 640px) 92vw, 30vw"
+                    />
                     <div className="flex items-center justify-between gap-3">
                       <span className="text-[10px] font-semibold tabular-nums text-[var(--d-muted)]">{String(index + 2).padStart(2, "0")}</span>
                       {item.meta ? <span className="rounded-full border border-[var(--d-line)] px-2.5 py-1 text-[10px] font-medium text-[var(--d-muted)]">{item.meta}</span> : null}
