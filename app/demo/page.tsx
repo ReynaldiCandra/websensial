@@ -8,7 +8,13 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
+const priority = ["klinik", "properti", "travel", "interior", "dealer", "hotel-villa", "barbershop", "kafe"];
+
 export default function DemoIndexPage() {
+  const ordered = [...demoSites].sort(
+    (a, b) => priority.indexOf(a.slug) - priority.indexOf(b.slug),
+  );
+
   return (
     <div className="min-h-screen bg-[#08080b] text-white">
       <div className="mx-auto w-full max-w-5xl px-5 py-14 sm:px-8 sm:py-20">
@@ -22,7 +28,7 @@ export default function DemoIndexPage() {
         </p>
 
         <div className="mt-10 grid gap-4 sm:grid-cols-3">
-          {demoSites.map((demo) => (
+          {ordered.map((demo) => (
             <Link
               key={demo.slug}
               href={`/demo/${demo.slug}`}

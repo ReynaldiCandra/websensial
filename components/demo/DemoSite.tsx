@@ -7,6 +7,7 @@ import { motion, useReducedMotion, useScroll, useSpring } from "motion/react";
 import Reveal from "@/components/motion/Reveal";
 import { getWhatsAppUrl, siteConfig } from "@/lib/data/site";
 import type { DemoSiteData } from "@/lib/data/demos";
+import { DemoBanner } from "./ui";
 import "./demo.css";
 
 type ArrowProps = { className?: string };
@@ -476,6 +477,13 @@ export default function DemoSite({ data }: { data: DemoSiteData }) {
           </Reveal>
         </div>
       </section>
+
+      {/* ── Banner ──────────────────────────────────────────────────────── */}
+      <div className="mx-auto w-full max-w-6xl px-5 pb-16 sm:px-8">
+        <Reveal>
+          <DemoBanner data={data} />
+        </Reveal>
+      </div>
 
       {/* ── FAQ ─────────────────────────────────────────────────────────── */}
       <section id="faq" className="scroll-mt-28 border-y border-[var(--d-line)] bg-white/[0.02]">

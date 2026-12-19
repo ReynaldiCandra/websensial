@@ -1,6 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import DemoSite from "@/components/demo/DemoSite";
+import ListingSite from "@/components/demo/ListingSite";
+import ClinicSite from "@/components/demo/ClinicSite";
+import TravelSite from "@/components/demo/TravelSite";
+import InteriorSite from "@/components/demo/InteriorSite";
+import ShowroomSite from "@/components/demo/ShowroomSite";
+import ResortSite from "@/components/demo/ResortSite";
 import { demoSites, getDemoSite } from "@/lib/data/demos";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -25,5 +31,20 @@ export default async function DemoPage({ params }: Props) {
   const demo = getDemoSite(slug);
   if (!demo) notFound();
 
-  return <DemoSite data={demo} />;
+  switch (demo.variant) {
+    case "clinic":
+      return <ClinicSite data={demo} />;
+    case "listing":
+      return <ListingSite data={demo} />;
+    case "travel":
+      return <TravelSite data={demo} />;
+    case "interior":
+      return <InteriorSite data={demo} />;
+    case "showroom":
+      return <ShowroomSite data={demo} />;
+    case "resort":
+      return <ResortSite data={demo} />;
+    default:
+      return <DemoSite data={demo} />;
+  }
 }
