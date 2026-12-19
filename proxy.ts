@@ -5,7 +5,13 @@ import { routing } from "./i18n/routing";
 const handleI18nRouting = createMiddleware(routing);
 
 export default function proxy(request: Parameters<typeof handleI18nRouting>[0]) {
-  if (request.nextUrl.pathname === "/admin" || request.nextUrl.pathname.startsWith("/admin/")) {
+  const pathname = request.nextUrl.pathname;
+  if (
+    pathname === "/admin" ||
+    pathname.startsWith("/admin/") ||
+    pathname === "/demo" ||
+    pathname.startsWith("/demo/")
+  ) {
     return NextResponse.next();
   }
   return handleI18nRouting(request);

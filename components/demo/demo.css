@@ -1,0 +1,211 @@
+/* Premium client-proposal demo styles (scoped under .demo-root). */
+
+.demo-root {
+  position: relative;
+  background: var(--d-bg);
+  color: var(--d-ink);
+  overflow-x: clip;
+}
+
+.demo-serif {
+  font-family: "Instrument Serif", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+}
+
+.demo-glass {
+  background: color-mix(in srgb, var(--d-ink) 6%, transparent);
+  border: 1px solid var(--d-line);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+
+.demo-grid-lines {
+  background-image:
+    linear-gradient(to right, var(--d-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--d-line) 1px, transparent 1px);
+  background-size: 72px 72px;
+  -webkit-mask-image: radial-gradient(70% 60% at 50% 30%, #000 10%, transparent 75%);
+  mask-image: radial-gradient(70% 60% at 50% 30%, #000 10%, transparent 75%);
+  opacity: 0.55;
+}
+
+/* ── Aurora blobs ─────────────────────────────────────────────────────── */
+.demo-blob {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(90px);
+  pointer-events: none;
+  will-change: transform;
+}
+.demo-blob-a {
+  background: var(--d-accent);
+  animation: demo-drift-a 18s ease-in-out infinite alternate;
+}
+.demo-blob-b {
+  background: var(--d-accent-2);
+  animation: demo-drift-b 22s ease-in-out infinite alternate;
+}
+@keyframes demo-drift-a {
+  from { transform: translate3d(0, 0, 0) scale(0.9); }
+  to { transform: translate3d(8%, 10%, 0) scale(1.15); }
+}
+@keyframes demo-drift-b {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(-10%, -8%, 0) scale(1.2); }
+}
+
+/* ── Marquee ──────────────────────────────────────────────────────────── */
+.demo-marquee {
+  overflow: hidden;
+  background: var(--d-accent);
+  color: var(--d-on-accent);
+}
+.demo-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: demo-marquee 28s linear infinite;
+}
+.demo-marquee:hover .demo-marquee-track {
+  animation-play-state: paused;
+}
+.demo-marquee-group {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+.demo-marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  padding-inline: clamp(1rem, 2.5vw, 2rem);
+  font-size: clamp(0.95rem, 1.8vw, 1.35rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+@keyframes demo-marquee {
+  to { transform: translateX(-50%); }
+}
+
+/* ── Cards with cursor spotlight ──────────────────────────────────────── */
+.demo-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid var(--d-line);
+  background: color-mix(in srgb, var(--d-ink) 4%, transparent);
+  transition:
+    transform 500ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 400ms ease,
+    box-shadow 500ms ease,
+    background 400ms ease;
+}
+.demo-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 350ms ease;
+  background: radial-gradient(
+    340px circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in srgb, var(--d-accent) 22%, transparent),
+    transparent 68%
+  );
+}
+.demo-card:hover {
+  transform: translateY(-6px);
+  border-color: color-mix(in srgb, var(--d-accent) 55%, transparent);
+  box-shadow: 0 28px 60px -34px var(--d-glow);
+}
+.demo-card:hover::before {
+  opacity: 1;
+}
+
+/* ── Hero visual ──────────────────────────────────────────────────────── */
+.demo-hero-visual img {
+  animation: demo-kenburns 20s ease-in-out infinite alternate;
+}
+@keyframes demo-kenburns {
+  from { transform: scale(1); }
+  to { transform: scale(1.08); }
+}
+.demo-shine {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 30%, color-mix(in srgb, var(--d-ink) 14%, transparent) 50%, transparent 70%);
+  background-size: 250% 100%;
+  animation: demo-shine 7s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes demo-shine {
+  0% { background-position: 140% 0; }
+  60%, 100% { background-position: -80% 0; }
+}
+
+.demo-float-slow {
+  animation: demo-float 7s ease-in-out infinite;
+}
+.demo-float-fast {
+  animation: demo-float 5.5s ease-in-out infinite reverse;
+}
+@keyframes demo-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+
+/* ── Pulse dot ────────────────────────────────────────────────────────── */
+.demo-pulse-dot {
+  position: relative;
+  display: inline-flex;
+  height: 0.5rem;
+  width: 0.5rem;
+  border-radius: 999px;
+  background: var(--d-accent);
+}
+.demo-pulse-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--d-accent);
+  animation: demo-ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+@keyframes demo-ping {
+  75%, 100% { transform: scale(2.6); opacity: 0; }
+}
+
+/* ── Slider ───────────────────────────────────────────────────────────── */
+.demo-slider-track {
+  display: flex;
+  transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .demo-blob,
+  .demo-marquee-track,
+  .demo-hero-visual img,
+  .demo-shine,
+  .demo-float-slow,
+  .demo-float-fast,
+  .demo-pulse-dot::after {
+    animation: none !important;
+  }
+  .demo-slider-track,
+  .demo-card {
+    transition: none !important;
+  }
+  .demo-card:hover {
+    transform: none !important;
+  }
+  .demo-hero-visual img {
+    transform: none !important;
+  }
+  .demo-marquee-group:nth-child(2) {
+    display: none;
+  }
+}
