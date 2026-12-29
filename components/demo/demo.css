@@ -14,6 +14,20 @@
   letter-spacing: -0.03em;
 }
 
+/* Upright editorial serif for display headings. */
+.demo-display {
+  font-family: "Instrument Serif", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.025em;
+}
+
+/* Soft paper-grain backdrop used on light editorial demos. */
+.demo-grain {
+  background-image:
+    radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--d-ink) 12%, transparent) 1px, transparent 0);
+  background-size: 22px 22px;
+}
+
 .demo-glass {
   background: color-mix(in srgb, var(--d-ink) 6%, transparent);
   border: 1px solid var(--d-line);

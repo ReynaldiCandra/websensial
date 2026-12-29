@@ -14,7 +14,6 @@ import {
   DemoMarquee,
   DemoNav,
   FloatingWhatsApp,
-  HeroBackdrop,
   WhatsAppIcon,
   demoStyle,
   formatPrice,
@@ -73,44 +72,64 @@ export default function FashionSite({ data }: { data: DemoSiteData }) {
     <div className="demo-root min-h-screen" style={demoStyle(theme)}>
       <DemoNav data={data} links={LINKS} ctaLabel={hero.primaryCta} tone="glass" />
 
-      {/* Hero editorial penuh */}
-      <section id="top" className="relative -mt-[68px] overflow-hidden">
-        <HeroBackdrop image={hero.visual.image} art={hero.visual.art} label={hero.visual.alt} tone="dark" />
-        <div className="relative mx-auto flex min-h-[620px] w-full max-w-6xl flex-col justify-end px-5 pt-32 pb-14 sm:min-h-[720px] sm:px-8 sm:pb-20">
-          <Reveal className="max-w-3xl">
-            <p className="demo-glass inline-flex items-center gap-2.5 rounded-full px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-white/75">
+      {/* Hero editorial terang: teks kiri, foto kanan */}
+      <section id="top" className="relative overflow-hidden">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+          <div className="absolute inset-0" style={{ background: `radial-gradient(85% 65% at 5% 0%, color-mix(in srgb, ${theme.accent} 13%, transparent), transparent 62%), radial-gradient(65% 60% at 100% 15%, color-mix(in srgb, ${theme.accent2} 26%, transparent), transparent 65%)` }} />
+          <div className="demo-grain absolute inset-0 opacity-45" />
+        </div>
+        <div className="relative mx-auto grid w-full max-w-6xl items-center gap-10 px-5 pt-10 pb-14 sm:px-8 sm:pt-14 sm:pb-20 lg:grid-cols-[1.05fr_0.95fr]">
+          <Reveal>
+            <p className="inline-flex items-center gap-2.5 rounded-full border border-[var(--d-line)] bg-white/70 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--d-muted)] backdrop-blur">
               <span className="demo-pulse-dot" aria-hidden="true" />
               {hero.badge}
             </p>
-            <h1 className="mt-6 text-[clamp(3rem,9vw,7rem)] font-bold leading-[0.86] tracking-[-0.055em] text-white">
+            <h1 className="demo-display mt-6 text-[clamp(3.2rem,8vw,6.4rem)] leading-[0.88] tracking-[-0.03em]">
               {hero.titleTop}
               <span className="demo-serif block" style={{ color: theme.accent }}>{hero.titleItalic}</span>
             </h1>
-            <div className="mt-8 grid gap-6 border-t border-white/15 pt-6 sm:grid-cols-[1fr_auto] sm:items-end">
-              <div>
-                <p className="max-w-lg text-lg font-medium leading-snug text-white sm:text-2xl">{hero.titleBottom}</p>
-                <p className="mt-2 max-w-lg text-sm leading-relaxed text-white/70">{hero.text}</p>
-              </div>
-              <div className="flex flex-wrap gap-3">
-                {whatsAppUrl ? (
-                  <a href={whatsAppUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2.5 rounded-full px-6 py-3.5 text-sm font-bold text-[var(--d-on-accent)] transition-transform hover:-translate-y-0.5" style={{ background: theme.accent }}>
-                    <WhatsAppIcon className="h-4 w-4" />
-                    {hero.primaryCta}
-                  </a>
-                ) : null}
-                <a href="#koleksi" className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-black/30 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur transition-colors hover:border-[var(--d-accent)]/60">
-                  {hero.secondaryCta}
-                  <ArrowIcon className="h-4 w-4" />
+            <p className="mt-6 max-w-lg text-lg font-semibold leading-snug sm:text-2xl">{hero.titleBottom}</p>
+            <p className="mt-3 max-w-lg text-sm leading-relaxed text-[var(--d-muted)] sm:text-base">{hero.text}</p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              {whatsAppUrl ? (
+                <a href={whatsAppUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2.5 rounded-full px-6 py-3.5 text-sm font-bold text-[var(--d-on-accent)] transition-transform hover:-translate-y-0.5" style={{ background: theme.accent }}>
+                  <WhatsAppIcon className="h-4 w-4" />
+                  {hero.primaryCta}
                 </a>
-              </div>
+              ) : null}
+              <a href="#koleksi" className="inline-flex items-center gap-2 rounded-full border border-[var(--d-line)] bg-white/60 px-6 py-3.5 text-sm font-semibold transition-colors hover:border-[var(--d-accent)]/60">
+                {hero.secondaryCta}
+                <ArrowIcon className="h-4 w-4" />
+              </a>
             </div>
             <div className="mt-8 flex flex-wrap gap-2.5">
               {hero.chips.map((chip) => (
-                <span key={chip.label} className="rounded-2xl border border-white/15 bg-black/35 px-4 py-2.5 text-xs leading-tight text-white backdrop-blur">
-                  <span className="block text-[9px] font-semibold uppercase tracking-[0.16em] text-white/55">{chip.label}</span>
+                <span key={chip.label} className="rounded-2xl border border-[var(--d-line)] bg-white/70 px-4 py-2.5 text-xs leading-tight backdrop-blur">
+                  <span className="block text-[9px] font-semibold uppercase tracking-[0.18em] text-[var(--d-muted)]">{chip.label}</span>
                   <span className="mt-0.5 block font-bold">{chip.value}</span>
                 </span>
               ))}
+            </div>
+          </Reveal>
+          <Reveal delay={0.1}>
+            <div className="relative">
+              <ArtPanel
+                art={hero.visual.art}
+                image={hero.visual.image}
+                label={hero.visual.alt}
+                priority
+                sizes="(max-width: 1024px) 92vw, 46vw"
+                className="aspect-[4/5] rounded-[2.2rem] border border-[var(--d-line)] shadow-[0_38px_80px_-48px_var(--d-glow)]"
+              />
+              <div className="absolute bottom-5 left-5 right-5 flex items-center justify-between gap-3 rounded-[1.4rem] border border-white/40 bg-white/80 p-4 backdrop-blur">
+                <div>
+                  <p className="text-[9px] font-semibold uppercase tracking-[0.18em] text-[var(--d-muted)]">Edisi terbaru</p>
+                  <p className="mt-0.5 text-sm font-bold">Lookbook musim ini</p>
+                </div>
+                <a href="#lookbook" aria-label="Lihat lookbook" className="grid h-10 w-10 shrink-0 place-items-center rounded-full text-[var(--d-on-accent)]" style={{ background: theme.accent }}>
+                  <ArrowIcon className="h-4 w-4 -rotate-45" />
+                </a>
+              </div>
             </div>
           </Reveal>
         </div>
@@ -141,7 +160,7 @@ export default function FashionSite({ data }: { data: DemoSiteData }) {
             />
 
             <Reveal delay={0.1}>
-              <aside className="demo-glass sticky top-28 rounded-[1.8rem] p-6" style={{ background: "color-mix(in srgb, var(--d-ink) 55%, transparent)" }}>
+              <aside className="demo-glass sticky top-28 rounded-[1.8rem] p-6" style={{ background: "color-mix(in srgb, var(--d-bg) 88%, transparent)" }}>
                 <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[var(--d-accent)]">Keranjang demo</p>
                 <h3 className="mt-2 text-xl font-bold tracking-tight">Pilihan Anda · {totalQty} item</h3>
                 {cart.length === 0 ? (
@@ -216,7 +235,7 @@ export default function FashionSite({ data }: { data: DemoSiteData }) {
       </section>
 
       {/* Lookbook */}
-      <section id="lookbook" className="scroll-mt-28 border-y border-[var(--d-line)] bg-white/[0.03]">
+      <section id="lookbook" className="scroll-mt-28 border-y border-[var(--d-line)]" style={{ background: `color-mix(in srgb, ${theme.accent} 4%, var(--d-bg))` }}>
         <div className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
           <Reveal className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
@@ -274,7 +293,7 @@ export default function FashionSite({ data }: { data: DemoSiteData }) {
         </Reveal>
       </div>
 
-      <section id="faq" className="scroll-mt-28 border-y border-[var(--d-line)] bg-white/[0.03]">
+      <section id="faq" className="scroll-mt-28 border-y border-[var(--d-line)]" style={{ background: `color-mix(in srgb, ${theme.accent} 4%, var(--d-bg))` }}>
         <div className="mx-auto grid w-full max-w-6xl gap-10 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-[0.8fr_1.2fr]">
           <Reveal>
             <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[var(--d-accent)]">{data.faq.eyebrow}</p>
