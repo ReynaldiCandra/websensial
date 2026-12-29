@@ -34,6 +34,22 @@ function priceValue(price: string) {
   return digits ? Number(digits) : 0;
 }
 
+function HeartIcon({ filled, className = "h-4 w-4" }: { filled: boolean; className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} fill={filled ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z" />
+    </svg>
+  );
+}
+
+function PlusIcon({ className = "h-4 w-4" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+      <path d="M12 5v14M5 12h14" />
+    </svg>
+  );
+}
+
 type CartItem = { name: string; price: string; qty: number };
 
 export default function ShopSite({ data }: { data: DemoSiteData }) {
@@ -41,6 +57,14 @@ export default function ShopSite({ data }: { data: DemoSiteData }) {
   const whatsAppUrl = getDemoWhatsAppUrl(data);
   const [cart, setCart] = useState<CartItem[]>([]);
   const [added, setAdded] = useState<string | null>(null);
+  const [favorites, setFavorites] = useState<string[]>([]);
+  const [category, setCategory] = useState("Semua");
+
+  const categories = [
+    "Semua",
+    ...Array.from(new Set(services.items.map((item) => item.category).filter((value): value is string => Boolean(value)))),
+  ];
+  const visibleItems = category === "Semua" ? services.items : services.items.filter((item) => item.category === category);
 
   const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
   const totalPrice = cart.reduce((sum, item) => sum + priceValue(item.price) * item.qty, 0);
@@ -63,6 +87,10 @@ export default function ShopSite({ data }: { data: DemoSiteData }) {
         .map((item) => (item.name === name ? { ...item, qty: item.qty + delta } : item))
         .filter((item) => item.qty > 0),
     );
+  }
+
+  function toggleFavorite(name: string) {
+    setFavorites((current) => (current.includes(name) ? current.filter((item) => item !== name) : [...current, name]));
   }
 
   return (
@@ -167,38 +195,89 @@ export default function ShopSite({ data }: { data: DemoSiteData }) {
             </div>
           </Reveal>
 
-          <div className="mt-10 grid gap-8 lg:grid-cols-[1.5fr_0.8fr]">
-            <div className="grid gap-4 sm:grid-cols-2">
-              {services.items.map((service, index) => {
+          <div className="mt-8 flex flex-col gap-4 border-b border-[var(--d-line)] pb-5 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex flex-wrap gap-2" role="group" aria-label="Filter kategori produk">
+              {categories.map((item) => {
+                const active = category === item;
+                return (
+                  <button
+                    key={item}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => setCategory(item)}
+                    className="rounded-full border px-4 py-2 text-[11px] font-bold uppercase tracking-[0.12em] transition-colors"
+                    style={{
+                      borderColor: active ? theme.accent : theme.line,
+                      background: active ? theme.accent : "transparent",
+                      color: active ? theme.onAccent : theme.ink,
+                    }}
+                  >
+                    {item}
+                  </button>
+                );
+              })}
+            </div>
+            <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--d-muted)]">
+              {visibleItems.length} item · {favorites.length} favorit
+            </p>
+          </div>
+
+          <div className="mt-8 grid gap-8 lg:grid-cols-[1.5fr_0.8fr]">
+            <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
+              {visibleItems.map((service, index) => {
                 const isAdded = added === service.name;
-                const image = values.items[index % values.items.length]?.image ?? hero.visual.image;
+                const isFavorite = favorites.includes(service.name);
+                const image = service.image ?? values.items[index % values.items.length]?.image ?? hero.visual.image;
                 return (
                   <Reveal key={service.name} delay={Math.min(index * 0.05, 0.2)}>
-                    <article className="demo-card flex h-full flex-col overflow-hidden rounded-[1.6rem] bg-white/65">
-                      <ArtPanel art={hero.visual.art} image={image} label={service.name} className="aspect-[4/3]" sizes="(max-width: 640px) 92vw, 30vw" />
-                      <div className="flex flex-1 flex-col p-5">
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--d-muted)]">{service.meta}</span>
-                          {service.tag ? (
-                            <span className="rounded-full px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.12em]" style={{ background: `color-mix(in srgb, ${theme.accent} 14%, transparent)`, color: theme.accent }}>
-                              {service.tag}
-                            </span>
-                          ) : null}
-                        </div>
-                        <h3 className="mt-2 text-base font-bold tracking-tight">{service.name}</h3>
-                        <p className="mt-1.5 flex-1 text-xs leading-relaxed text-[var(--d-muted)]">{service.desc}</p>
-                        <div className="mt-4 flex items-center justify-between gap-3 border-t border-[var(--d-line)] pt-4">
-                          <span className="text-lg font-extrabold tracking-tight">{formatPrice(service.price)}</span>
+                    <article className="demo-card flex h-full flex-col overflow-hidden rounded-[1.4rem] bg-white/70 sm:rounded-[1.6rem]">
+                      <div className="relative">
+                        <ArtPanel art={hero.visual.art} image={image} label={service.name} className="aspect-[4/5]" sizes="(max-width: 640px) 46vw, 28vw" />
+                        {service.discount ? (
+                          <span className="absolute left-2.5 top-2.5 rounded-full px-2.5 py-1 text-[9px] font-bold sm:left-3 sm:top-3 sm:px-3 sm:py-1.5 sm:text-[10px]" style={{ background: "color-mix(in srgb, var(--d-ink) 78%, transparent)", color: "#fff" }}>
+                            {service.discount}
+                          </span>
+                        ) : null}
+                        <button
+                          type="button"
+                          aria-label={isFavorite ? `Hapus ${service.name} dari favorit` : `Simpan ${service.name} ke favorit`}
+                          aria-pressed={isFavorite}
+                          onClick={() => toggleFavorite(service.name)}
+                          className="absolute right-2.5 top-2.5 grid h-8 w-8 place-items-center rounded-full bg-white/90 text-[var(--d-ink)] shadow-sm backdrop-blur transition-transform hover:scale-105 sm:right-3 sm:top-3 sm:h-9 sm:w-9"
+                          style={isFavorite ? { color: theme.accent } : undefined}
+                        >
+                          <HeartIcon filled={isFavorite} className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+                        </button>
+                        {service.color ? (
+                          <span className="absolute bottom-2.5 left-2.5 max-w-[75%] truncate rounded-full bg-white/90 px-2.5 py-1 text-[8px] font-bold uppercase tracking-[0.1em] text-[var(--d-ink)] backdrop-blur sm:bottom-3 sm:left-3 sm:px-3 sm:text-[9px] sm:tracking-[0.12em]">
+                            {service.color}
+                          </span>
+                        ) : null}
+                      </div>
+                      <div className="flex flex-1 flex-col p-3.5 sm:p-5">
+                        <span className="text-[8px] font-semibold uppercase tracking-[0.16em] text-[var(--d-muted)] sm:text-[9px] sm:tracking-[0.18em]">{service.category ?? service.meta}</span>
+                        <h3 className="demo-serif mt-1 text-base font-bold leading-tight tracking-tight sm:mt-1.5 sm:text-xl">{service.name}</h3>
+                        <p className="mt-1.5 line-clamp-2 flex-1 text-[11px] leading-relaxed text-[var(--d-muted)] sm:text-xs">{service.desc}</p>
+                        <div className="mt-3 flex items-center justify-between gap-2 sm:mt-4">
+                          <span className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                            <span className="text-sm font-extrabold tracking-tight sm:text-lg">{formatPrice(service.price)}</span>
+                            {service.oldPrice ? (
+                              <span className="text-[10px] text-[var(--d-muted)] line-through sm:text-[11px]">{formatPrice(service.oldPrice)}</span>
+                            ) : null}
+                          </span>
                           <button
                             type="button"
                             onClick={() => addToCart(service)}
-                            className="inline-flex items-center gap-1.5 rounded-full px-4 py-2.5 text-xs font-bold transition-transform hover:-translate-y-0.5"
+                            aria-label={`Tambah ${service.name} ke keranjang`}
+                            className="grid h-8 w-8 shrink-0 place-items-center rounded-full transition-transform hover:-translate-y-0.5 sm:h-9 sm:w-9"
                             style={isAdded ? { background: theme.accent2, color: theme.ink } : { background: theme.accent, color: theme.onAccent }}
                           >
-                            {isAdded ? <CheckIcon className="h-3.5 w-3.5" /> : <ArrowIcon className="h-3.5 w-3.5" />}
-                            {isAdded ? "Masuk keranjang" : "Tambah"}
+                            {isAdded ? <CheckIcon className="h-3.5 w-3.5 sm:h-4 sm:w-4" /> : <PlusIcon className="h-3.5 w-3.5 sm:h-4 sm:w-4" />}
                           </button>
                         </div>
+                        <p className="mt-2.5 text-[9px] text-[var(--d-muted)] sm:mt-3 sm:text-[10px]">
+                          {service.reviews ?? 0} ulasan · {service.sold ?? 0} terjual · Stok {service.stock ?? 0}
+                        </p>
                       </div>
                     </article>
                   </Reveal>
@@ -212,7 +291,7 @@ export default function ShopSite({ data }: { data: DemoSiteData }) {
                 <h3 className="mt-2 text-xl font-bold tracking-tight">Pilihan Anda</h3>
                 {cart.length === 0 ? (
                   <p className="mt-4 text-sm leading-relaxed text-[var(--d-muted)]">
-                    Keranjang masih kosong. Tekan <strong>Tambah</strong> pada produk untuk mencoba alur belanja.
+                    Keranjang masih kosong. Tekan tombol <strong>+</strong> pada produk untuk mencoba alur belanja.
                   </p>
                 ) : (
                   <ul className="mt-4 space-y-3">

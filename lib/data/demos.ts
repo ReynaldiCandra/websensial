@@ -50,7 +50,22 @@ export type DemoTheme = {
 
 export type DemoVisual = { image?: string; art: string; alt: string };
 
-export type DemoService = { name: string; desc: string; price: string; tag?: string; meta?: string };
+export type DemoService = {
+  name: string;
+  desc: string;
+  price: string;
+  tag?: string;
+  meta?: string;
+  /** Optional catalog fields used by store-style demos. */
+  category?: string;
+  color?: string;
+  oldPrice?: string;
+  discount?: string;
+  stock?: number;
+  sold?: number;
+  reviews?: number;
+  image?: string;
+};
 
 export type DemoSlide = { title: string; caption: string; image?: string; art: string };
 

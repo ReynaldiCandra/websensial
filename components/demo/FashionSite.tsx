@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import Reveal from "@/components/motion/Reveal";
-import type { DemoSiteData } from "@/lib/data/demos";
+import type { DemoSiteData, DemoService } from "@/lib/data/demos";
+import ProductCatalog from "./ProductCatalog";
 import {
   ArtPanel,
   ArrowIcon,
@@ -30,12 +31,43 @@ const LINKS = [
 
 const SIZES = ["S", "M", "L", "Custom"];
 
+function priceValue(price: string) {
+  const digits = price.replace(/[^\d]/g, "");
+  return digits ? Number(digits) : 0;
+}
+
+type CartItem = { name: string; price: string; qty: number };
+
 export default function FashionSite({ data }: { data: DemoSiteData }) {
   const { theme, hero, values, services, slides, contact } = data;
   const whatsAppUrl = getDemoWhatsAppUrl(data);
   const [size, setSize] = useState("M");
-  const [picked, setPicked] = useState(services.items[0]?.name ?? "");
-  const pickedService = services.items.find((item) => item.name === picked) ?? services.items[0];
+  const [cart, setCart] = useState<CartItem[]>([]);
+  const [added, setAdded] = useState<string | null>(null);
+  const categories = ["Semua", ...Array.from(new Set(services.items.map((item) => item.category).filter((value): value is string => Boolean(value))))];
+  const fallbackImages = [hero.visual.image, ...values.items.map((item) => item.image)].filter((image): image is string => Boolean(image));
+  const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+  const totalPrice = cart.reduce((sum, item) => sum + priceValue(item.price) * item.qty, 0);
+
+  function addToCart(service: DemoService) {
+    setCart((current) => {
+      const existing = current.find((item) => item.name === service.name);
+      if (existing) {
+        return current.map((item) => (item.name === service.name ? { ...item, qty: item.qty + 1 } : item));
+      }
+      return [...current, { name: service.name, price: service.price, qty: 1 }];
+    });
+    setAdded(service.name);
+    window.setTimeout(() => setAdded((name) => (name === service.name ? null : name)), 1600);
+  }
+
+  function changeQty(name: string, delta: number) {
+    setCart((current) =>
+      current
+        .map((item) => (item.name === name ? { ...item, qty: item.qty + delta } : item))
+        .filter((item) => item.qty > 0),
+    );
+  }
 
   return (
     <div className="demo-root min-h-screen" style={demoStyle(theme)}>
@@ -97,51 +129,42 @@ export default function FashionSite({ data }: { data: DemoSiteData }) {
             </div>
           </Reveal>
 
-          <div className="mt-10 grid gap-8 lg:grid-cols-[1.4fr_0.7fr]">
-            <div className="grid gap-4 sm:grid-cols-2">
-              {services.items.map((service, index) => {
-                const active = picked === service.name;
-                const image = values.items[index % values.items.length]?.image ?? hero.visual.image;
-                return (
-                  <Reveal key={service.name} delay={Math.min(index * 0.05, 0.2)}>
-                    <button
-                      type="button"
-                      onClick={() => setPicked(service.name)}
-                      aria-pressed={active}
-                      className="demo-card flex h-full w-full flex-col overflow-hidden rounded-[1.6rem] text-left"
-                      style={active ? { borderColor: theme.accent } : undefined}
-                    >
-                      <ArtPanel art={hero.visual.art} image={image} label={service.name} className="aspect-[4/5]" sizes="(max-width: 640px) 92vw, 34vw" />
-                      <div className="flex flex-1 flex-col p-5 sm:p-6">
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--d-muted)]">{service.meta}</span>
-                          {service.tag ? (
-                            <span className="rounded-full px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.12em]" style={{ background: `color-mix(in srgb, ${theme.accent} 18%, transparent)`, color: theme.accent }}>
-                              {service.tag}
-                            </span>
-                          ) : null}
-                        </div>
-                        <h3 className="mt-2 text-lg font-bold tracking-tight">{service.name}</h3>
-                        <p className="mt-1.5 flex-1 text-xs leading-relaxed text-[var(--d-muted)] sm:text-sm">{service.desc}</p>
-                        <div className="mt-4 flex items-center justify-between border-t border-[var(--d-line)] pt-4">
-                          <span className="text-lg font-extrabold tracking-tight">{formatPrice(service.price)}</span>
-                          <span className="inline-flex items-center gap-1.5 text-xs font-bold" style={{ color: active ? theme.accent : theme.muted }}>
-                            {active ? "Dipilih" : "Lihat"}
-                            <ArrowIcon className="h-3.5 w-3.5 -rotate-45" />
-                          </span>
-                        </div>
-                      </div>
-                    </button>
-                  </Reveal>
-                );
-              })}
-            </div>
+          <div className="mt-10 grid gap-8 lg:grid-cols-[1.5fr_0.8fr]">
+            <ProductCatalog
+              items={services.items}
+              categories={categories}
+              theme={theme}
+              art={hero.visual.art}
+              fallbackImages={fallbackImages}
+              addedName={added}
+              onAdd={addToCart}
+            />
 
             <Reveal delay={0.1}>
               <aside className="demo-glass sticky top-28 rounded-[1.8rem] p-6" style={{ background: "color-mix(in srgb, var(--d-ink) 55%, transparent)" }}>
-                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[var(--d-accent)]">Pilihan Anda</p>
-                <h3 className="mt-2 text-xl font-bold tracking-tight">{pickedService?.name}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-[var(--d-muted)]">{pickedService?.desc}</p>
+                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[var(--d-accent)]">Keranjang demo</p>
+                <h3 className="mt-2 text-xl font-bold tracking-tight">Pilihan Anda · {totalQty} item</h3>
+                {cart.length === 0 ? (
+                  <p className="mt-4 text-sm leading-relaxed text-[var(--d-muted)]">
+                    Keranjang masih kosong. Tekan tombol <strong>+</strong> pada produk untuk mencoba alur belanja.
+                  </p>
+                ) : (
+                  <ul className="mt-4 space-y-3">
+                    {cart.map((item) => (
+                      <li key={item.name} className="flex items-center justify-between gap-3 border-b border-[var(--d-line)] pb-3">
+                        <div className="min-w-0">
+                          <p className="truncate text-sm font-semibold">{item.name}</p>
+                          <p className="text-xs text-[var(--d-muted)]">{formatPrice(item.price)}</p>
+                        </div>
+                        <div className="flex items-center gap-1.5">
+                          <button type="button" aria-label={`Kurangi ${item.name}`} onClick={() => changeQty(item.name, -1)} className="grid h-7 w-7 place-items-center rounded-full border border-[var(--d-line)] text-sm font-bold">−</button>
+                          <span className="w-5 text-center text-xs font-bold tabular-nums">{item.qty}</span>
+                          <button type="button" aria-label={`Tambah ${item.name}`} onClick={() => changeQty(item.name, 1)} className="grid h-7 w-7 place-items-center rounded-full border border-[var(--d-line)] text-sm font-bold">+</button>
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                )}
                 <div className="mt-5 border-t border-[var(--d-line)] pt-4">
                   <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--d-muted)]">Pilih ukuran</p>
                   <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Pilih ukuran">
@@ -166,16 +189,23 @@ export default function FashionSite({ data }: { data: DemoSiteData }) {
                     })}
                   </div>
                 </div>
-                <div className="mt-5 flex items-center justify-between border-t border-[var(--d-line)] pt-4 text-sm">
-                  <span className="text-[var(--d-muted)]">Harga contoh</span>
-                  <span className="font-extrabold">{pickedService ? formatPrice(pickedService.price) : ""}</span>
+                <div className="mt-5 flex items-center justify-between border-t border-[var(--d-line)] pt-4 text-sm font-bold">
+                  <span>Total</span>
+                  <span>{formatPrice(totalPrice.toLocaleString("id-ID"))}</span>
                 </div>
-                {whatsAppUrl ? (
-                  <a href={whatsAppUrl} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full px-5 py-3.5 text-sm font-bold text-[var(--d-on-accent)] transition-transform hover:-translate-y-0.5" style={{ background: theme.accent }}>
-                    <WhatsAppIcon className="h-4 w-4" />
-                    Tanya stok ukuran {size}
-                  </a>
-                ) : null}
+                <div className="mt-5 flex flex-col gap-2">
+                  {whatsAppUrl ? (
+                    <a href={whatsAppUrl} target="_blank" rel="noopener noreferrer" className="inline-flex w-full items-center justify-center gap-2 rounded-full px-5 py-3.5 text-sm font-bold text-[var(--d-on-accent)] transition-transform hover:-translate-y-0.5" style={{ background: theme.accent }}>
+                      <WhatsAppIcon className="h-4 w-4" />
+                      Tanya stok ukuran {size}
+                    </a>
+                  ) : null}
+                  {cart.length > 0 ? (
+                    <button type="button" onClick={() => setCart([])} className="rounded-full border border-[var(--d-line)] px-5 py-2.5 text-xs font-semibold text-[var(--d-muted)] transition-colors hover:text-[var(--d-ink)]">
+                      Kosongkan keranjang
+                    </button>
+                  ) : null}
+                </div>
                 <p className="mt-3 text-[10px] leading-relaxed text-[var(--d-muted)]">
                   Pilihan produk dan ukuran adalah simulasi. Belum ada transaksi online di demo ini.
                 </p>

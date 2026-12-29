@@ -74,7 +74,6 @@ const DEMO_LIVE_PREVIEWS: Record<string, string> = {
   "aurelia-hotel": "/demo/hotel-villa",
   "velox": "/demo/dealer",
   "glowra-skincare": "/demo/glowra-skincare",
-  "tessera-interior-objects": "/demo/sora-soul",
   "sora-soul": "/demo/sora-soul",
   "lumiere-beauty": "/demo/lumiere-beauty",
   "peakwell-fitness": "/demo/peakwell-fitness",

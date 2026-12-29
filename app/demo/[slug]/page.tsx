@@ -25,9 +25,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const demo = getDemoSite(slug);
   if (!demo) return { title: "Demo tidak ditemukan" };
+  const description = `Contoh konsep website ${demo.category} untuk penawaran klien.`;
   return {
     title: `${demo.brand} — Demo ${demo.category} | WEBSENSIAL`,
-    description: `Contoh konsep website ${demo.category} untuk penawaran klien.`,
+    description,
+    openGraph: {
+      title: `${demo.brand} — Demo ${demo.category} | WEBSENSIAL`,
+      description,
+      images: demo.hero.visual.image ? [{ url: demo.hero.visual.image }] : [],
+      type: "website",
+    },
     robots: { index: false, follow: false },
   };
 }

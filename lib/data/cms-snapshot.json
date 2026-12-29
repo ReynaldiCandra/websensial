@@ -1309,10 +1309,10 @@
       "id": "pf-tessera",
       "kind": "concept",
       "name": {
-        "en": "Sora And Soul Ecommerce",
-        "id": "Sora And Soul Ecommerce"
+        "en": "Sora & Soul",
+        "id": "Sora & Soul"
       },
-      "slug": "tessera-interior-objects",
+      "slug": "sora-soul",
       "tech": [
         "E-commerce",
         "Art Direction",
@@ -1320,25 +1320,25 @@
       ],
       "filter": "website",
       "category": {
-        "en": "Objects",
-        "id": "Objek"
+        "en": "E-commerce",
+        "id": "E-commerce"
       },
       "features": {
         "en": [
-          "Curated architectural grid",
-          "Calm product presentation",
-          "Home-object storefront"
+          "Curated product catalog",
+          "Demo shopping cart",
+          "Direct WhatsApp ordering"
         ],
         "id": [
-          "Grid arsitektural yang terkurasi",
-          "Presentasi produk yang tenang",
-          "Etalase objek rumah"
+          "Katalog pilihan terkurasi",
+          "Keranjang belanja demo",
+          "Pemesanan langsung lewat WhatsApp"
         ]
       },
       "projectUrl": null,
       "description": {
-        "en": "konsep website e-commerce modern yang dirancang untuk bisnis retail dan brand yang ingin menjual produk secara online melalui toko digital milik sendiri.\n\nWebsite ini menghadirkan pengalaman belanja yang praktis, nyaman, dan profesional. Pengunjung dapat menjelajahi berbagai kategori produk, melihat informasi dan detail barang, memilih varian, memasukkan produk ke keranjang, hingga menyelesaikan pembelian melalui proses checkout.\n\nDengan desain visual yang bersih, katalog produk yang terorganisir, dan navigasi yang mudah digunakan, VELORA STORE membantu bisnis membangun identitas brand, memperluas jangkauan pasar, serta meningkatkan penjualan secara online.",
-        "id": "konsep website e-commerce modern yang dirancang untuk bisnis retail dan brand yang ingin menjual produk secara online melalui toko digital milik sendiri.\n\nWebsite ini menghadirkan pengalaman belanja yang praktis, nyaman, dan profesional. Pengunjung dapat menjelajahi berbagai kategori produk, melihat informasi dan detail barang, memilih varian, memasukkan produk ke keranjang, hingga menyelesaikan pembelian melalui proses checkout.\n\nDengan desain visual yang bersih, katalog produk yang terorganisir, dan navigasi yang mudah digunakan, VELORA STORE membantu bisnis membangun identitas brand, memperluas jangkauan pasar, serta meningkatkan penjualan secara online."
+        "en": "Toko online untuk pilihan pakaian dan aksesori terkurasi dengan suasana butik yang hangat.",
+        "id": "Toko online untuk pilihan pakaian dan aksesori terkurasi dengan suasana butik yang hangat."
       },
       "previewPath": "https://dqooqivbccxmglqiztvd.supabase.co/storage/v1/object/public/websensial-media/portfolio/7957f609-e7af-42d1-9704-c30ee3905a81.webp",
       "previewPaths": [
