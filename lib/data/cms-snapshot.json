@@ -212,6 +212,11 @@
         "pf-veillee",
         "pf-tempo",
         "pf-tessera",
+        "pf-glowra",
+        "pf-lumiere-beauty",
+        "pf-peakwell",
+        "pf-eduloop",
+        "pf-seraphine",
         "pf-oddpress",
         "pf-ficelle",
         "pf-passeline",
@@ -1344,6 +1349,196 @@
       "previewPaths": [
         "https://dqooqivbccxmglqiztvd.supabase.co/storage/v1/object/public/websensial-media/portfolio/3415d80a-152b-47ce-9bf6-cd7f937a5614.webp"
       ]
+    },
+    {
+      "id": "pf-glowra",
+      "kind": "concept",
+      "name": {
+        "en": "Glowra",
+        "id": "Glowra"
+      },
+      "slug": "glowra-skincare",
+      "tech": [
+        "E-commerce",
+        "Art Direction",
+        "UI/UX"
+      ],
+      "filter": "website",
+      "category": {
+        "en": "Skincare",
+        "id": "Skincare"
+      },
+      "features": {
+        "en": [
+          "Product catalog with category filters",
+          "Discount labels and compare prices",
+          "Demo cart and WhatsApp ordering"
+        ],
+        "id": [
+          "Katalog produk dengan filter kategori",
+          "Label diskon dan harga coret",
+          "Simulasi keranjang dan pesan via WhatsApp"
+        ]
+      },
+      "projectUrl": null,
+      "description": {
+        "en": "A botanical skincare store with a product catalog, routine filters, and a demo cart.",
+        "id": "Toko skincare botani dengan katalog produk, filter jenis perawatan, dan keranjang demo."
+      },
+      "previewPath": "/previews/portfolio/glowra-skincare.svg",
+      "previewPaths": []
+    },
+    {
+      "id": "pf-lumiere-beauty",
+      "kind": "concept",
+      "name": {
+        "en": "Lumière",
+        "id": "Lumière"
+      },
+      "slug": "lumiere-beauty",
+      "tech": [
+        "Booking",
+        "Branding",
+        "Web Design"
+      ],
+      "filter": "landing",
+      "category": {
+        "en": "Beauty & Spa",
+        "id": "Beauty & Spa"
+      },
+      "features": {
+        "en": [
+          "Easy treatment menu picker",
+          "Schedule choice and WhatsApp consultation",
+          "Calm, clean salon atmosphere"
+        ],
+        "id": [
+          "Menu perawatan yang mudah dipilih",
+          "Pilihan jadwal dan konsultasi via WhatsApp",
+          "Suasana salon yang tenang dan bersih"
+        ]
+      },
+      "projectUrl": null,
+      "description": {
+        "en": "A beauty salon site with a treatment menu, service picker, and booking call to action.",
+        "id": "Situs salon kecantikan dengan menu perawatan, pilihan layanan, dan ajakan reservasi."
+      },
+      "previewPath": "/previews/portfolio/lumiere-beauty.svg",
+      "previewPaths": []
+    },
+    {
+      "id": "pf-peakwell",
+      "kind": "concept",
+      "name": {
+        "en": "Peakwell",
+        "id": "Peakwell"
+      },
+      "slug": "peakwell-fitness",
+      "tech": [
+        "Landing Page",
+        "Branding",
+        "Motion"
+      ],
+      "filter": "landing",
+      "category": {
+        "en": "Fitness",
+        "id": "Fitness"
+      },
+      "features": {
+        "en": [
+          "Class schedule by day",
+          "High contrast with lime accents",
+          "Join call to action via WhatsApp"
+        ],
+        "id": [
+          "Jadwal kelas per hari",
+          "Kontras tegas dengan aksen hijau",
+          "Ajakan bergabung lewat WhatsApp"
+        ]
+      },
+      "projectUrl": null,
+      "description": {
+        "en": "A fitness studio landing page with class schedules, program choices, and a join call to action.",
+        "id": "Landing page studio kebugaran dengan jadwal kelas, pilihan program, dan ajakan bergabung."
+      },
+      "previewPath": "/previews/portfolio/peakwell-fitness.svg",
+      "previewPaths": []
+    },
+    {
+      "id": "pf-eduloop",
+      "kind": "concept",
+      "name": {
+        "en": "Eduloop",
+        "id": "Eduloop"
+      },
+      "slug": "eduloop-elearning",
+      "tech": [
+        "Education",
+        "Web Design",
+        "UI/UX"
+      ],
+      "filter": "website",
+      "category": {
+        "en": "E-learning",
+        "id": "E-learning"
+      },
+      "features": {
+        "en": [
+          "Class catalog with topic filters",
+          "Easy-to-scan class detail panel",
+          "Module count and access info"
+        ],
+        "id": [
+          "Katalog kelas dengan filter topik",
+          "Panel detail kelas yang mudah dipindai",
+          "Info modul dan akses belajar"
+        ]
+      },
+      "projectUrl": null,
+      "description": {
+        "en": "An online course platform with a class catalog, topic filters, and a class detail panel.",
+        "id": "Platform kursus online dengan katalog kelas, filter topik, dan panel detail kelas."
+      },
+      "previewPath": "/previews/portfolio/eduloop-elearning.svg",
+      "previewPaths": []
+    },
+    {
+      "id": "pf-seraphine",
+      "kind": "concept",
+      "name": {
+        "en": "Séraphine",
+        "id": "Séraphine"
+      },
+      "slug": "seraphine-fashion",
+      "tech": [
+        "E-commerce",
+        "Art Direction",
+        "UI/UX"
+      ],
+      "filter": "website",
+      "category": {
+        "en": "Fashion",
+        "id": "Fashion"
+      },
+      "features": {
+        "en": [
+          "Collection catalog with category filters",
+          "Editorial-style lookbook",
+          "Size picker and demo cart"
+        ],
+        "id": [
+          "Katalog koleksi dengan filter kategori",
+          "Lookbook bergaya editorial",
+          "Pilihan ukuran dan keranjang demo"
+        ]
+      },
+      "projectUrl": null,
+      "description": {
+        "en": "An editorial fashion store with a lookbook, collection catalog, size picker, and demo cart.",
+        "id": "Toko fashion editorial dengan lookbook, katalog koleksi, pilihan ukuran, dan keranjang demo."
+      },
+      "previewPath": "/previews/portfolio/seraphine-fashion.svg",
+      "previewPaths": []
     },
     {
       "id": "pf-oddpress",
