@@ -84,7 +84,7 @@ export default function SkincareSite({ data }: { data: DemoSiteData }) {
           <div className="demo-blob demo-blob-a -left-24 top-10 h-72 w-72 opacity-20" />
           <div className="demo-blob demo-blob-b -right-16 bottom-0 h-80 w-80 opacity-25" />
         </div>
-        <div className="relative mx-auto flex min-h-[560px] w-full max-w-6xl items-center px-5 py-16 sm:px-8 sm:py-24 lg:min-h-[620px]">
+        <div className="relative mx-auto flex min-h-[560px] w-full max-w-6xl items-center justify-end px-5 py-16 sm:px-8 sm:py-24 lg:min-h-[620px]">
           <Reveal className="max-w-2xl">
             <p className="inline-flex items-center gap-2 rounded-full border border-[var(--d-line)] bg-white/70 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--d-muted)]">
               <span className="demo-pulse-dot" aria-hidden="true" />
