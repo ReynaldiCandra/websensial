@@ -7,6 +7,12 @@ import TravelSite from "@/components/demo/TravelSite";
 import InteriorSite from "@/components/demo/InteriorSite";
 import ShowroomSite from "@/components/demo/ShowroomSite";
 import ResortSite from "@/components/demo/ResortSite";
+import SkincareSite from "@/components/demo/SkincareSite";
+import ShopSite from "@/components/demo/ShopSite";
+import BeautySite from "@/components/demo/BeautySite";
+import FitnessSite from "@/components/demo/FitnessSite";
+import ElearningSite from "@/components/demo/ElearningSite";
+import FashionSite from "@/components/demo/FashionSite";
 import { demoSites, getDemoSite } from "@/lib/data/demos";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -44,6 +50,18 @@ export default async function DemoPage({ params }: Props) {
       return <ShowroomSite data={demo} />;
     case "resort":
       return <ResortSite data={demo} />;
+    case "skincare":
+      return <SkincareSite data={demo} />;
+    case "shop":
+      return <ShopSite data={demo} />;
+    case "beauty":
+      return <BeautySite data={demo} />;
+    case "fitness":
+      return <FitnessSite data={demo} />;
+    case "elearning":
+      return <ElearningSite data={demo} />;
+    case "fashion":
+      return <FashionSite data={demo} />;
     default:
       return <DemoSite data={demo} />;
   }

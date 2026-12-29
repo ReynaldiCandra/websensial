@@ -4,6 +4,8 @@
  * Ganti teks di sini untuk personalisasi demo ke prospek tertentu.
  */
 
+import { extraDemoSites } from "./demo-extras";
+
 export type DemoSlug =
   | "barbershop"
   | "klinik"
@@ -12,7 +14,13 @@ export type DemoSlug =
   | "travel"
   | "interior"
   | "dealer"
-  | "hotel-villa";
+  | "hotel-villa"
+  | "glowra-skincare"
+  | "sora-soul"
+  | "lumiere-beauty"
+  | "peakwell-fitness"
+  | "eduloop-elearning"
+  | "seraphine-fashion";
 
 export type DemoVariant =
   | "classic"
@@ -21,7 +29,13 @@ export type DemoVariant =
   | "travel"
   | "interior"
   | "showroom"
-  | "resort";
+  | "resort"
+  | "skincare"
+  | "shop"
+  | "beauty"
+  | "fitness"
+  | "elearning"
+  | "fashion";
 
 export type DemoTheme = {
   bg: string;
@@ -103,7 +117,7 @@ const dealerArt =
 const hotelArt =
   "radial-gradient(120% 90% at 18% 12%, rgba(243,161,91,0.55), transparent 58%), radial-gradient(90% 80% at 85% 82%, rgba(224,93,111,0.42), transparent 60%), linear-gradient(160deg, #221526 0%, #0d0b14 72%)";
 
-export const demoSites: DemoSiteData[] = [
+const baseDemoSites: DemoSiteData[] = [
   {
     slug: "barbershop",
     variant: "classic",
@@ -886,6 +900,8 @@ export const demoSites: DemoSiteData[] = [
     },
   },
 ];
+
+export const demoSites: DemoSiteData[] = [...baseDemoSites, ...extraDemoSites];
 
 export function getDemoSite(slug: string): DemoSiteData | undefined {
   return demoSites.find((demo) => demo.slug === slug);

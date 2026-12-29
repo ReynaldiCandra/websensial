@@ -8,7 +8,22 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-const priority = ["klinik", "properti", "travel", "interior", "dealer", "hotel-villa", "barbershop", "kafe"];
+const priority = [
+  "klinik",
+  "properti",
+  "travel",
+  "interior",
+  "dealer",
+  "hotel-villa",
+  "barbershop",
+  "kafe",
+  "glowra-skincare",
+  "sora-soul",
+  "lumiere-beauty",
+  "peakwell-fitness",
+  "eduloop-elearning",
+  "seraphine-fashion",
+];
 
 export default function DemoIndexPage() {
   const ordered = [...demoSites].sort(

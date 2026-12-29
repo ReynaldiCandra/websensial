@@ -73,6 +73,13 @@ const DEMO_LIVE_PREVIEWS: Record<string, string> = {
   "the-ocean-resort": "/demo/hotel-villa",
   "aurelia-hotel": "/demo/hotel-villa",
   "velox": "/demo/dealer",
+  "glowra-skincare": "/demo/glowra-skincare",
+  "tessera-interior-objects": "/demo/sora-soul",
+  "sora-soul": "/demo/sora-soul",
+  "lumiere-beauty": "/demo/lumiere-beauty",
+  "peakwell-fitness": "/demo/peakwell-fitness",
+  "eduloop-elearning": "/demo/eduloop-elearning",
+  "seraphine-fashion": "/demo/seraphine-fashion",
 };
 
 /** Stored CMS copies can predate a data field; fall back to the bundled default. */
