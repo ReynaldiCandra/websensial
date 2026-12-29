@@ -70,7 +70,6 @@ export default function SkincareSite({ data }: { data: DemoSiteData }) {
 
   return (
     <div className="demo-root min-h-screen" style={demoStyle(theme)}>
-      <DemoMarquee items={data.marquee} className="fixed inset-x-0 top-0 z-[60]" />
       <div className="pt-12">
         <DemoNav data={data} links={LINKS} ctaLabel={hero.primaryCta} tone="plain" />
       </div>
@@ -119,6 +118,8 @@ export default function SkincareSite({ data }: { data: DemoSiteData }) {
           </Reveal>
         </div>
       </section>
+
+      <DemoMarquee items={data.marquee} aria-hidden="true" />
 
       {/* Kenapa Glowra */}
       <section id="kenapa" className="scroll-mt-28 border-y border-[var(--d-line)] bg-white/45">
