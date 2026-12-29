@@ -81,10 +81,15 @@ const DEMO_LIVE_PREVIEWS: Record<string, string> = {
   "seraphine-fashion": "/demo/seraphine-fashion",
 };
 
+/** ID fallbacks for projects whose stored CMS slug predates a rename. */
+const DEMO_LIVE_PREVIEWS_BY_ID: Record<string, string> = {
+  "pf-tessera": "/demo/sora-soul",
+};
+
 /** Stored CMS copies can predate a data field; fall back to the bundled default. */
 function withPortfolioDefaults(project: PortfolioProject): PortfolioProject {
   const bundled = portfolioProjects.find((candidate) => candidate.id === project.id);
-  const mappedPreview = DEMO_LIVE_PREVIEWS[project.slug] ?? null;
+  const mappedPreview = DEMO_LIVE_PREVIEWS[project.slug] ?? DEMO_LIVE_PREVIEWS_BY_ID[project.id] ?? null;
   return {
     ...project,
     features: project.features ?? bundled?.features,

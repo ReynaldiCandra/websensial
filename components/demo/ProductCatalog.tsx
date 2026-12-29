@@ -48,7 +48,7 @@ export default function ProductCatalog({
   }
 
   return (
-    <>
+    <div className="min-w-0">
       {categories ? (
         <div className="mb-6 flex flex-col gap-4 border-b border-[var(--d-line)] pb-5 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-wrap gap-2" role="group" aria-label="Filter kategori produk">
@@ -139,6 +139,6 @@ export default function ProductCatalog({
           );
         })}
       </div>
-    </>
+    </div>
   );
 }
