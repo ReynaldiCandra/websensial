@@ -51,6 +51,7 @@ export const extraDemoSites: DemoSiteData[] = [
       primaryCta: "Konsultasi kulit",
       secondaryCta: "Lihat produk",
       visual: { image: "/demo/glowra-skincare-hero.jpg", art: skincareArt, alt: "Botol serum skincare minimal di atas kain linen putih" },
+      background: "/demo/glowra-skincare-hero-bg.jpg",
       chips: [
         { label: "Konsultasi", value: "via WhatsApp" },
         { label: "Kandungan", value: "Botani pilihan" },
@@ -536,6 +537,7 @@ export const extraDemoSites: DemoSiteData[] = [
       primaryCta: "Konsultasi gaya",
       secondaryCta: "Lihat lookbook",
       visual: { image: "/demo/seraphine-fashion-hero.jpg", art: fashionArt, alt: "Model fashion berpose di studio dengan pencahayaan dramatis" },
+      background: "/demo/seraphine-fashion-hero-bg.jpg",
       chips: [
         { label: "Lookbook", value: "Edisi terbaru" },
         { label: "Konsultasi", value: "via WhatsApp" },

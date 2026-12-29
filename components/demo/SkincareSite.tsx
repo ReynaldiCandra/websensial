@@ -78,6 +78,9 @@ export default function SkincareSite({ data }: { data: DemoSiteData }) {
       {/* Hero split: teks kiri, foto produk kanan */}
       <section id="top" className="relative overflow-hidden">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+          <div className="absolute inset-0 bg-cover bg-[position:78%_center]" style={{ backgroundImage: `url(${hero.background ?? hero.visual.image})` }} />
+          <div className="absolute inset-0" style={{ background: `linear-gradient(100deg, var(--d-bg) 0%, color-mix(in srgb, var(--d-bg) 90%, transparent) 36%, color-mix(in srgb, var(--d-bg) 45%, transparent) 64%, color-mix(in srgb, var(--d-bg) 12%, transparent) 100%), linear-gradient(to top, var(--d-bg), transparent 26%)` }} />
+          <div className="demo-grain absolute inset-0 opacity-40" />
           <div className="demo-blob demo-blob-a -left-24 top-10 h-72 w-72 opacity-20" />
           <div className="demo-blob demo-blob-b -right-16 bottom-0 h-80 w-80 opacity-25" />
         </div>

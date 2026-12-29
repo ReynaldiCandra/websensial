@@ -75,6 +75,8 @@ export default function FashionSite({ data }: { data: DemoSiteData }) {
       {/* Hero editorial terang: teks kiri, foto kanan */}
       <section id="top" className="relative overflow-hidden">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+          <div className="absolute inset-0 bg-cover bg-[position:82%_center]" style={{ backgroundImage: `url(${hero.background ?? hero.visual.image})` }} />
+          <div className="absolute inset-0" style={{ background: `linear-gradient(100deg, var(--d-bg) 0%, color-mix(in srgb, var(--d-bg) 88%, transparent) 36%, color-mix(in srgb, var(--d-bg) 40%, transparent) 66%, color-mix(in srgb, var(--d-bg) 8%, transparent) 100%), linear-gradient(to top, var(--d-bg), transparent 26%)` }} />
           <div className="absolute inset-0" style={{ background: `radial-gradient(85% 65% at 5% 0%, color-mix(in srgb, ${theme.accent} 13%, transparent), transparent 62%), radial-gradient(65% 60% at 100% 15%, color-mix(in srgb, ${theme.accent2} 26%, transparent), transparent 65%)` }} />
           <div className="demo-grain absolute inset-0 opacity-45" />
         </div>

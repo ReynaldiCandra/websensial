@@ -455,6 +455,7 @@ const baseDemoSites: DemoSiteData[] = [
       primaryCta: "Jadwalkan survei",
       secondaryCta: "Lihat listing",
       visual: { image: "/demo/properti-hero.jpg", art: propertiArt, alt: "Rumah modern dua lantai dengan fasad kayu dan kaca menyala saat senja biru" },
+      background: "/demo/properti-hero-bg.jpg",
       chips: [
         { label: "Jadwal survei", value: "Setiap hari" },
         { label: "Konsultasi", value: "via WhatsApp" },

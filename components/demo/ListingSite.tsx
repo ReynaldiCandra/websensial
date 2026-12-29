@@ -39,6 +39,8 @@ export default function ListingSite({ data }: { data: DemoSiteData }) {
       {/* Hero editorial terang: teks kiri, foto kanan */}
       <section id="top" className="relative overflow-hidden">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+          <div className="absolute inset-0 bg-cover bg-[position:80%_center]" style={{ backgroundImage: `url(${hero.background ?? hero.visual.image})` }} />
+          <div className="absolute inset-0" style={{ background: `linear-gradient(100deg, var(--d-bg) 0%, color-mix(in srgb, var(--d-bg) 90%, transparent) 36%, color-mix(in srgb, var(--d-bg) 42%, transparent) 66%, color-mix(in srgb, var(--d-bg) 8%, transparent) 100%), linear-gradient(to top, var(--d-bg), transparent 26%)` }} />
           <div className="absolute inset-0" style={{ background: `radial-gradient(90% 70% at 8% 0%, color-mix(in srgb, ${theme.accent} 12%, transparent), transparent 62%), radial-gradient(70% 60% at 100% 20%, color-mix(in srgb, ${theme.accent2} 22%, transparent), transparent 65%)` }} />
           <div className="demo-grain absolute inset-0 opacity-50" />
         </div>
