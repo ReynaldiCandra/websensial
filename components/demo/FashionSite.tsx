@@ -75,13 +75,13 @@ export default function FashionSite({ data }: { data: DemoSiteData }) {
       {/* Hero editorial terang: teks kiri, foto kanan */}
       <section id="top" className="relative overflow-hidden">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-          <div className="absolute inset-0 bg-cover bg-[position:82%_center]" style={{ backgroundImage: `url(${hero.background ?? hero.visual.image})` }} />
-          <div className="absolute inset-0" style={{ background: `linear-gradient(100deg, var(--d-bg) 0%, color-mix(in srgb, var(--d-bg) 88%, transparent) 36%, color-mix(in srgb, var(--d-bg) 40%, transparent) 66%, color-mix(in srgb, var(--d-bg) 8%, transparent) 100%), linear-gradient(to top, var(--d-bg), transparent 26%)` }} />
+          <div className="absolute inset-0 bg-cover bg-[position:80%_center]" style={{ backgroundImage: `url(${hero.background ?? hero.visual.image})` }} />
+          <div className="absolute inset-0" style={{ background: `linear-gradient(100deg, var(--d-bg) 0%, color-mix(in srgb, var(--d-bg) 88%, transparent) 34%, color-mix(in srgb, var(--d-bg) 42%, transparent) 62%, color-mix(in srgb, var(--d-bg) 6%, transparent) 100%), linear-gradient(to top, var(--d-bg), transparent 26%)` }} />
           <div className="absolute inset-0" style={{ background: `radial-gradient(85% 65% at 5% 0%, color-mix(in srgb, ${theme.accent} 13%, transparent), transparent 62%), radial-gradient(65% 60% at 100% 15%, color-mix(in srgb, ${theme.accent2} 26%, transparent), transparent 65%)` }} />
           <div className="demo-grain absolute inset-0 opacity-45" />
         </div>
-        <div className="relative mx-auto grid w-full max-w-6xl items-center gap-10 px-5 pt-10 pb-14 sm:px-8 sm:pt-14 sm:pb-20 lg:grid-cols-[1.05fr_0.95fr]">
-          <Reveal>
+        <div className="relative mx-auto flex min-h-[560px] w-full max-w-6xl items-center px-5 py-16 sm:px-8 sm:py-24 lg:min-h-[640px]">
+          <Reveal className="max-w-2xl">
             <p className="inline-flex items-center gap-2.5 rounded-full border border-[var(--d-line)] bg-white/70 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--d-muted)] backdrop-blur">
               <span className="demo-pulse-dot" aria-hidden="true" />
               {hero.badge}
@@ -111,27 +111,6 @@ export default function FashionSite({ data }: { data: DemoSiteData }) {
                   <span className="mt-0.5 block font-bold">{chip.value}</span>
                 </span>
               ))}
-            </div>
-          </Reveal>
-          <Reveal delay={0.1}>
-            <div className="relative">
-              <ArtPanel
-                art={hero.visual.art}
-                image={hero.visual.image}
-                label={hero.visual.alt}
-                priority
-                sizes="(max-width: 1024px) 92vw, 46vw"
-                className="aspect-[4/5] rounded-[2.2rem] border border-[var(--d-line)] shadow-[0_38px_80px_-48px_var(--d-glow)]"
-              />
-              <div className="absolute bottom-5 left-5 right-5 flex items-center justify-between gap-3 rounded-[1.4rem] border border-white/40 bg-white/80 p-4 backdrop-blur">
-                <div>
-                  <p className="text-[9px] font-semibold uppercase tracking-[0.18em] text-[var(--d-muted)]">Edisi terbaru</p>
-                  <p className="mt-0.5 text-sm font-bold">Lookbook musim ini</p>
-                </div>
-                <a href="#lookbook" aria-label="Lihat lookbook" className="grid h-10 w-10 shrink-0 place-items-center rounded-full text-[var(--d-on-accent)]" style={{ background: theme.accent }}>
-                  <ArrowIcon className="h-4 w-4 -rotate-45" />
-                </a>
-              </div>
             </div>
           </Reveal>
         </div>

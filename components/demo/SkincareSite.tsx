@@ -84,8 +84,8 @@ export default function SkincareSite({ data }: { data: DemoSiteData }) {
           <div className="demo-blob demo-blob-a -left-24 top-10 h-72 w-72 opacity-20" />
           <div className="demo-blob demo-blob-b -right-16 bottom-0 h-80 w-80 opacity-25" />
         </div>
-        <div className="relative mx-auto grid w-full max-w-6xl items-center gap-10 px-5 pt-10 pb-16 sm:px-8 sm:pt-16 lg:grid-cols-[1.05fr_0.95fr]">
-          <Reveal>
+        <div className="relative mx-auto flex min-h-[560px] w-full max-w-6xl items-center px-5 py-16 sm:px-8 sm:py-24 lg:min-h-[620px]">
+          <Reveal className="max-w-2xl">
             <p className="inline-flex items-center gap-2 rounded-full border border-[var(--d-line)] bg-white/70 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--d-muted)]">
               <span className="demo-pulse-dot" aria-hidden="true" />
               {hero.badge}
@@ -115,28 +115,6 @@ export default function SkincareSite({ data }: { data: DemoSiteData }) {
                   <span className="mt-0.5 block font-bold">{chip.value}</span>
                 </span>
               ))}
-            </div>
-          </Reveal>
-
-          <Reveal delay={0.1}>
-            <div className="relative">
-              <ArtPanel
-                art={hero.visual.art}
-                image={hero.visual.image}
-                label={hero.visual.alt}
-                priority
-                sizes="(max-width: 1024px) 92vw, 46vw"
-                className="demo-hero-visual aspect-[4/5] rounded-[2.2rem] border border-[var(--d-line)] shadow-[0_36px_80px_-48px_var(--d-glow)] sm:aspect-[5/5]"
-              />
-              <div className="demo-glass absolute bottom-5 left-5 right-5 flex items-center justify-between gap-3 rounded-[1.4rem] p-4" style={{ background: "color-mix(in srgb, var(--d-bg) 84%, transparent)" }}>
-                <div>
-                  <p className="text-[9px] font-semibold uppercase tracking-[0.16em] text-[var(--d-muted)]">Rutinitas pagi</p>
-                  <p className="mt-0.5 text-sm font-bold">Cleanser · Serum · Moisturizer · SPF</p>
-                </div>
-                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full text-[var(--d-on-accent)]" style={{ background: theme.accent }}>
-                  <ArrowIcon className="h-4 w-4 -rotate-45" />
-                </span>
-              </div>
             </div>
           </Reveal>
         </div>
